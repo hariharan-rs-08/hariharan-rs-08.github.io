@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import NavIcon from './NavIcon';
 import { navLinks } from '../../../data/navigation';
-import { mailto } from '../../../data/profile';
+import { mailto, profile } from '../../../data/profile';
 import profilePhoto from '../../../assets/profile.jpg';
 import './Header.css';
 
@@ -41,9 +41,16 @@ export default function Header({ activeSection }) {
 
   return (
     <header className="topbar">
-      <a className="profile-avatar" href="#home" aria-label="Home">
-        <img src={profilePhoto} alt="" />
-      </a>
+      <div className="profile-cluster">
+        <a className="profile-avatar" href="#home" aria-label="Home">
+          <img src={profilePhoto} alt="" />
+        </a>
+
+        <a className="profile-identity" href="#home">
+          <strong>{profile.name}</strong>
+          <span>{profile.role}</span>
+        </a>
+      </div>
 
       <nav ref={navRef} className="main-nav" aria-label="Main navigation">
         <span

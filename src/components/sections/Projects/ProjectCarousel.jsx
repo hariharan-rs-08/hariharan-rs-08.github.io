@@ -35,7 +35,7 @@ function stackStyle(depth, count, leaveDirection, dragY) {
     return {
       transform: `translateY(${out}) scale(0.96)`,
       opacity: 0,
-      zIndex: 20,
+      zIndex: 4,
       pointerEvents: 'none',
     };
   }
@@ -45,7 +45,7 @@ function stackStyle(depth, count, leaveDirection, dragY) {
     return {
       transform: `translateY(${dragY}px) scale(${scale})`,
       opacity: 1,
-      zIndex: 10,
+      zIndex: 3,
       pointerEvents: 'auto',
     };
   }
@@ -54,7 +54,7 @@ function stackStyle(depth, count, leaveDirection, dragY) {
     return {
       transform: `translateY(${PEEK + Math.min(0, dragY) * 0.2}px) scale(0.94)`,
       opacity: 1,
-      zIndex: 8,
+      zIndex: 2,
       pointerEvents: 'none',
     };
   }
@@ -63,7 +63,7 @@ function stackStyle(depth, count, leaveDirection, dragY) {
     return {
       transform: `translateY(${-PEEK + Math.max(0, dragY) * 0.2}px) scale(0.94)`,
       opacity: 1,
-      zIndex: 8,
+      zIndex: 2,
       pointerEvents: 'none',
     };
   }
