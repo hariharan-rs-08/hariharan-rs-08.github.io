@@ -1,0 +1,31 @@
+/* Shape, blur and sheen come from .glass-capsule (styles/glass.css) */
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.button-primary {
+  --glass-bg: linear-gradient(135deg, rgba(255, 166, 98, 0.92), rgba(241, 111, 57, 0.78));
+  --glass-border: rgba(255, 214, 184, 0.55);
+  color: #1a1109;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.12),
+    0 10px 32px rgba(255, 135, 59, 0.3);
+}
+
+.button-quiet {
+  color: #ececf0;
+}
+
+.button span {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1;
+}

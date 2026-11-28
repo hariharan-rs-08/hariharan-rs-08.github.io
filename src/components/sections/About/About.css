@@ -1,0 +1,138 @@
+.about-section {
+  padding-bottom: 105px;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 60px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 30px;
+}
+
+.about-photo {
+  margin: 0;
+  position: relative;
+}
+
+.about-photo {
+  width: 100%;
+  max-width: 420px;
+}
+
+/* Tap to flip between the portrait photo and the memoji */
+.about-flip {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  perspective: 1400px;
+  box-shadow: 0 25px 70px #0008;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.about-flip:focus-visible {
+  outline: 2px solid rgba(255, 155, 97, 0.85);
+  outline-offset: 4px;
+}
+
+.about-flip-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.35, 0.1, 0.25, 1);
+}
+
+.about-flip.is-flipped .about-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.about-flip-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.about-flip-front {
+  object-fit: cover;
+  object-position: center;
+  background: #000;
+}
+
+.about-flip-back {
+  transform: rotateY(180deg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, #34313c, #1c1e25 70%);
+}
+
+.about-flip-back img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform: scale(1.02);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-flip-inner {
+    transition-duration: 0.01s;
+  }
+}
+
+.about-lede {
+  font-size: 23px;
+  line-height: 1.55;
+  letter-spacing: -0.6px;
+  color: #e3e3e8;
+  margin: 0 0 24px;
+  max-width: 440px;
+}
+
+.about-details p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #9fa1ab;
+}
+
+.about-details p:first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 850px) {
+  .about-grid {
+    gap: 30px;
+  }
+
+  .about-flip {
+    max-width: 380px;
+  }
+}
+
+@media (max-width: 620px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .about-flip {
+    max-width: none;
+  }
+
+  .about-lede {
+    font-size: 20px;
+  }
+}

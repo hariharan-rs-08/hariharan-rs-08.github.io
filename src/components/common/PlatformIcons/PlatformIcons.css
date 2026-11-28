@@ -1,0 +1,20 @@
+.platform-icons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.platform-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #343741;
+  border-radius: 50%;
+  color: #b3b5bf;
+}
+
+.platform-icon svg {
+  width: 17px;
+  height: 17px;
+}

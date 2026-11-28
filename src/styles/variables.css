@@ -1,0 +1,16 @@
+:root {
+  --bg: #101114;
+  --panel: #17191e;
+  --panel2: #1d2027;
+  --text: #f4f4f6;
+  --muted: #9b9da7;
+  --line: #2a2d35;
+  --orange: #ff8a3d;
+  --purple: #b59cff;
+  --green: #8bd6a5;
+  --blue: #8fc7ff;
+
+  /* San Francisco is a system font: it renders on Apple devices only, other platforms use their system UI font */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'SF Pro', system-ui, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+}

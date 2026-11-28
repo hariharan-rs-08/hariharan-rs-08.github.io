@@ -1,0 +1,24 @@
+.ambient {
+  position: absolute;
+  pointer-events: none;
+  filter: blur(90px);
+  opacity: 0.15;
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.ambient-one {
+  width: 420px;
+  height: 420px;
+  background: #ff873b;
+  top: 100px;
+  right: 4%;
+}
+
+.ambient-two {
+  width: 340px;
+  height: 340px;
+  background: #6f60d9;
+  top: 900px;
+  left: -180px;
+}

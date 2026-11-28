@@ -1,0 +1,502 @@
+/* App Store-style product page, presented as a dialog */
+.project-dialog {
+  --store-bg: #1c1c1e;
+  --store-sep: rgba(84, 84, 88, 0.55);
+  --store-secondary: #8e8e93;
+  --store-blue: #0a84ff;
+  --store-pad: 32px;
+
+  width: min(720px, calc(100% - 32px));
+  padding: 0;
+  overflow: hidden;
+  background: var(--store-bg);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  box-shadow: 0 30px 100px #000b;
+}
+
+.project-dialog[open] {
+  animation: store-pop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.project-dialog::backdrop {
+  background: #08090bd9;
+  backdrop-filter: blur(5px);
+}
+
+.project-dialog[open]::backdrop {
+  animation: store-fade 0.3s ease;
+}
+
+@keyframes store-pop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+}
+
+@keyframes store-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes store-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Grabber handle: compact only; a generous tap target that also dismisses the sheet */
+.sheet-grabber {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 3;
+  width: 96px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+
+.sheet-grabber::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 36px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  transform: translateX(-50%);
+}
+
+/* Compact toolbar: app icon centred, primary button trailing. Hidden until the header scrolls away. */
+.store-toolbar {
+  display: none;
+}
+
+.project-dialog .dialog-close {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  color: #d4d5dc;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.store-page {
+  max-height: min(84vh, 800px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 34px var(--store-pad) 36px;
+}
+
+/* Header: icon, name, subtitle and action */
+.store-header {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 40px;
+}
+
+.store-icon {
+  flex-shrink: 0;
+  width: 112px;
+  height: 112px;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.14),
+    0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.store-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.store-icon img.logo-contain {
+  object-fit: contain;
+  padding: 18px;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.store-icon--isignkit {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #3d4a69, #1b2130);
+}
+
+.store-icon--isignkit span {
+  display: grid;
+  place-items: center;
+  width: 52%;
+  height: 52%;
+  border-radius: 50%;
+  background: #8bd6a5;
+  color: #18221d;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.store-heading {
+  min-width: 0;
+}
+
+.store-heading h2 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.6px;
+  line-height: 1.15;
+}
+
+.store-subtitle {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: var(--store-secondary);
+}
+
+.store-get {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 24px;
+  color: var(--store-blue);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.5;
+}
+
+/* Fact strip (like the ratings / age / category row) */
+.store-facts {
+  display: flex;
+  margin: 28px calc(var(--store-pad) * -1) 0;
+  padding: 14px 0;
+  border-block: 1px solid var(--store-sep);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.store-facts::-webkit-scrollbar,
+.store-previews::-webkit-scrollbar {
+  display: none;
+}
+
+.store-fact {
+  flex: 1 0 auto;
+  min-width: 132px;
+  padding: 0 18px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.store-fact + .store-fact {
+  border-left: 1px solid var(--store-sep);
+}
+
+.store-fact-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--store-secondary);
+}
+
+.store-fact strong {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+}
+
+.store-fact-caption {
+  min-height: 15px;
+  font-size: 12px;
+  color: var(--store-secondary);
+}
+
+/* Sections */
+.store-section {
+  margin-top: 30px;
+}
+
+.store-section h3 {
+  margin: 0 0 14px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* Preview cards (stand-ins for App Store screenshots) */
+.store-previews {
+  --pv-a: #3a4663;
+  --pv-b: #1b2130;
+  --pv-c: #2f6a52;
+  --pv-d: #161f1c;
+
+  display: flex;
+  gap: 12px;
+  margin: 0 calc(var(--store-pad) * -1);
+  padding: 0 var(--store-pad) 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--store-pad);
+  scrollbar-width: none;
+}
+
+.store-previews:focus-visible {
+  outline: 2px solid rgba(255, 155, 97, 0.85);
+  outline-offset: -2px;
+  border-radius: 14px;
+}
+
+.store-previews[data-project='zharehub'] {
+  --pv-a: #24508a;
+  --pv-b: #171c2b;
+  --pv-c: #7a2a31;
+  --pv-d: #1b1a24;
+}
+
+.store-preview {
+  flex: 0 0 190px;
+  height: 290px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+  scroll-snap-align: start;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, var(--pv-a), var(--pv-b));
+}
+
+.store-preview:nth-child(even) {
+  background: linear-gradient(160deg, var(--pv-c), var(--pv-d));
+}
+
+.store-preview-index {
+  font: 10px var(--font-mono);
+  letter-spacing: 1.5px;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.store-preview h4 {
+  margin: 0 0 6px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.store-preview p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Description */
+.store-description,
+.store-note {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.store-description {
+  color: #e5e5ea;
+}
+
+.store-note {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--store-secondary);
+}
+
+/* Built with */
+.store-tags {
+  gap: 8px;
+}
+
+.store-tags .tag {
+  font-size: 11px;
+  padding: 7px 13px;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #e5e5ea;
+}
+
+/* Information list */
+.store-info {
+  margin: 0;
+}
+
+.store-info div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 13px 0;
+  border-top: 1px solid var(--store-sep);
+  font-size: 15px;
+}
+
+.store-info div:last-child {
+  border-bottom: 1px solid var(--store-sep);
+}
+
+.store-info dt {
+  color: var(--store-secondary);
+}
+
+.store-info dd {
+  margin: 0;
+  text-align: right;
+}
+
+/* Compact: bottom sheet */
+@media (max-width: 620px) {
+  .project-dialog {
+    --store-pad: 20px;
+
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-bottom: 0;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .project-dialog[open] {
+    animation: store-sheet 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  .sheet-grabber {
+    display: block;
+  }
+
+  .project-dialog .dialog-close {
+    transition:
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
+  /* Toolbar takes over once the header has scrolled away: icon centred, primary button replaces ✕ */
+  .store-toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    height: 68px;
+    /* Leave the grabber handle its own band above the icon */
+    padding-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(28, 28, 30, 0.74);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+    backdrop-filter: blur(22px) saturate(180%);
+    border-bottom: 1px solid var(--store-sep);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0s linear 0.25s;
+  }
+
+  .project-dialog.is-scrolled .store-toolbar {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .project-dialog.is-scrolled .dialog-close {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .store-toolbar-icon .store-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.14),
+      0 3px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .store-toolbar-icon .store-icon img.logo-contain {
+    padding: 6px;
+  }
+
+  .store-toolbar-icon .store-icon--isignkit span {
+    font-size: 19px;
+  }
+
+  .store-toolbar-get {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    bottom: 0;
+    height: max-content;
+    margin: auto 0;
+    padding: 4px 18px;
+    font-size: 13px;
+  }
+
+  .store-page {
+    max-height: 90dvh;
+    padding: 46px var(--store-pad) calc(34px + env(safe-area-inset-bottom));
+  }
+
+  .store-header {
+    gap: 16px;
+    padding-right: 36px;
+  }
+
+  .store-icon {
+    width: 88px;
+    height: 88px;
+    border-radius: 20px;
+  }
+
+  .store-icon--isignkit span {
+    font-size: 26px;
+  }
+
+  .store-heading h2 {
+    font-size: 23px;
+  }
+
+  .store-subtitle {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-dialog[open],
+  .project-dialog[open]::backdrop {
+    animation: none;
+  }
+}

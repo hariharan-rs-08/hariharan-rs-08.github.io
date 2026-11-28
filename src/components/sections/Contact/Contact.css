@@ -1,0 +1,19 @@
+.contact-section {
+  text-align: center;
+  padding: 70px 20px 100px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-section h2 {
+  font-size: clamp(40px, 6vw, 66px);
+  line-height: 1.12;
+  letter-spacing: -2px;
+  margin: 20px 0 28px;
+}
+
+@media (max-width: 620px) {
+  .contact-section {
+    padding: 65px 10px 75px;
+  }
+}

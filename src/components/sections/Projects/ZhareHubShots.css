@@ -1,0 +1,658 @@
+/* Dummy-data recreation of the ZhareHub macOS app, drawn on a fixed 920×580 canvas and scaled. */
+.zs-shot {
+  --zs-scale: 0.56;
+  --zs-bg: #f2f2f5;
+  --zs-card: #ffffff;
+  --zs-text: #1d1d1f;
+  --zs-muted: #8a8a92;
+  --zs-line: #e7e7ec;
+  --zs-blue: #2f7bf6;
+  --zs-green: #34c759;
+  --zs-red: #ff3b30;
+
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(920px * var(--zs-scale));
+  height: calc(580px * var(--zs-scale));
+  margin: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #d9dae1;
+  user-select: none;
+}
+
+.zs-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 920px;
+  height: 580px;
+  transform: scale(var(--zs-scale));
+  transform-origin: 0 0;
+  color: var(--zs-text);
+  font: 11px/1.3 var(--font-sans);
+  text-align: left;
+}
+
+.zs-canvas h4,
+.zs-canvas h5,
+.zs-canvas p {
+  margin: 0;
+}
+
+.zs-canvas small {
+  display: block;
+  color: var(--zs-muted);
+  font-size: 10px;
+}
+
+.zs-canvas b {
+  font-weight: 600;
+}
+
+/* Windows */
+.zs-window {
+  background: var(--zs-bg);
+  overflow: hidden;
+}
+
+.zs-library {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 176px 262px 1fr;
+}
+
+.zs-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0.72;
+  filter: saturate(0.8);
+}
+
+.zs-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 240, 245, 0.35);
+}
+
+.zs-modal {
+  position: absolute;
+  display: grid;
+  border-radius: 14px;
+  background: var(--zs-bg);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.zs-settings {
+  left: 190px;
+  top: 110px;
+  width: 540px;
+  height: 380px;
+  grid-template-columns: 170px 1fr;
+}
+
+.zs-uploader {
+  left: 150px;
+  top: 70px;
+  width: 640px;
+  height: 450px;
+  grid-template-columns: 190px 1fr;
+}
+
+.zs-lights {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 12px;
+}
+
+.zs-lights i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff5f57;
+}
+
+.zs-lights i:nth-child(2) {
+  background: #febc2e;
+}
+
+.zs-lights i:nth-child(3) {
+  background: #28c840;
+}
+
+/* Sidebar */
+.zs-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px;
+  background: #fafafc;
+  border-right: 1px solid var(--zs-line);
+}
+
+.zs-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.zs-user b {
+  font-size: 11px;
+}
+
+.zs-user small {
+  font-size: 9px;
+}
+
+.zs-avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #5b8cff, #8a5cff);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.zs-label {
+  margin-top: 10px !important;
+  padding: 0 8px;
+  color: var(--zs-muted);
+  font-size: 9px;
+}
+
+.zs-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.zs-nav.is-active {
+  background: #e6e6ea;
+}
+
+.zs-nav em {
+  margin-left: auto;
+  color: var(--zs-muted);
+  font-style: normal;
+  font-size: 10px;
+}
+
+.zs-glyph {
+  flex-shrink: 0;
+  width: 11px;
+  height: 10px;
+  border: 1.4px solid #5b5b63;
+  border-radius: 3px;
+}
+
+.zs-upload {
+  margin-top: auto;
+  text-align: center;
+}
+
+.zs-upload span {
+  display: block;
+  padding: 7px 0;
+  border-radius: 8px;
+  background: var(--zs-blue);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zs-upload small {
+  margin-top: 6px;
+  font-size: 8px;
+}
+
+.zs-signout {
+  margin-top: auto;
+  padding: 6px 8px;
+  color: var(--zs-red);
+  font-size: 11px;
+}
+
+/* Library list */
+.zs-list {
+  padding: 12px 14px;
+  overflow: hidden;
+  background: var(--zs-bg);
+}
+
+.zs-list h4,
+.zs-info h4,
+.zs-pane h4 {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zs-sub {
+  color: var(--zs-muted);
+  font-size: 9px;
+}
+
+.zs-list h5 {
+  margin: 12px 0 8px !important;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zs-app {
+  margin-bottom: 10px;
+  padding: 10px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: var(--zs-card);
+}
+
+.zs-app.is-selected {
+  border-color: var(--zs-blue);
+}
+
+.zs-app-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.zs-app-head b {
+  font-size: 11px;
+}
+
+.zs-app-head small {
+  font-size: 9px;
+}
+
+.zs-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 22%;
+  color: #fff;
+  font-weight: 700;
+}
+
+.zs-os {
+  margin-left: auto;
+  align-self: flex-start;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #1d1d1f;
+}
+
+.zs-os--android {
+  background: var(--zs-green);
+}
+
+.zs-meta {
+  display: flex;
+  gap: 40px;
+  margin: 8px 0;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #f2f2f5;
+}
+
+.zs-meta small {
+  font-size: 8px;
+}
+
+.zs-meta b {
+  font-size: 10px;
+}
+
+.zs-notes-label {
+  color: var(--zs-text) !important;
+  font-weight: 600;
+  font-size: 9px !important;
+}
+
+.zs-notes {
+  margin-top: 2px !important;
+  color: var(--zs-muted);
+  font-size: 9px;
+  white-space: pre-line;
+  line-height: 1.35;
+}
+
+.zs-notes.is-empty {
+  color: #b0b0b8;
+}
+
+/* Main area */
+.zs-main {
+  display: flex;
+  flex-direction: column;
+  background: var(--zs-bg);
+  border-left: 1px solid var(--zs-line);
+}
+
+.zs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px 14px;
+}
+
+.zs-tool {
+  width: 14px;
+  height: 11px;
+  border-top: 2px solid #6b6b73;
+  border-bottom: 2px solid #6b6b73;
+}
+
+.zs-search {
+  width: 170px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--zs-muted);
+  font-size: 10px;
+}
+
+.zs-columns {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 14px;
+  padding: 0 14px;
+  flex: 1;
+  min-height: 0;
+}
+
+.zs-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.zs-detail h5 {
+  margin: 4px 0 -2px !important;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.zs-card {
+  padding: 10px;
+  border-radius: 12px;
+  background: var(--zs-card);
+}
+
+.zs-share,
+.zs-delete {
+  padding: 9px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.zs-delete {
+  color: var(--zs-red);
+}
+
+.zs-qr-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.zs-qr {
+  flex-shrink: 0;
+  width: 74px;
+  height: 74px;
+  padding: 4px;
+  border: 1px solid var(--zs-line);
+  background: #fff;
+  fill: #222;
+}
+
+.zs-qr-card b {
+  display: block;
+  margin-bottom: 3px;
+  font-size: 11px;
+}
+
+.zs-refresh {
+  margin-top: 6px;
+}
+
+.zs-notes-card p {
+  color: #3a3a40;
+  font-size: 9px;
+  line-height: 1.55;
+}
+
+/* Info rows */
+.zs-info h4 {
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.zs-rows {
+  padding: 4px 12px;
+}
+
+.zs-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--zs-line);
+}
+
+.zs-row:last-child {
+  border-bottom: 0;
+}
+
+.zs-row small {
+  flex-shrink: 0;
+  font-size: 9px;
+}
+
+.zs-row b {
+  font-size: 9px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.zs-row--stack {
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zs-chip {
+  align-self: flex-start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #ececf0;
+  font-size: 9px;
+}
+
+/* Settings */
+.zs-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  overflow: hidden;
+}
+
+.zs-pane h4 {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+
+.zs-pane h5 {
+  margin: 6px 0 -2px !important;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.zs-setting {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.zs-setting b {
+  display: block;
+  font-size: 11px;
+}
+
+.zs-tiles {
+  display: flex;
+  gap: 8px;
+}
+
+.zs-tile-wrap {
+  text-align: center;
+}
+
+.zs-tile-wrap small {
+  margin-top: 3px;
+  font-size: 8px;
+}
+
+.zs-tile {
+  display: block;
+  width: 64px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 0 0 1px var(--zs-line);
+}
+
+.zs-tile.is-selected {
+  border-color: var(--zs-blue);
+}
+
+.zs-tile--auto {
+  background: linear-gradient(90deg, #eceef3 50%, #2b2d33 50%);
+}
+
+.zs-tile--light {
+  background: linear-gradient(180deg, #f6f7fb 60%, #dfe4ef 60%);
+}
+
+.zs-tile--dark {
+  background: linear-gradient(180deg, #34363d 60%, #202228 60%);
+}
+
+.zs-tile--split {
+  background: linear-gradient(90deg, #dce4f3 34%, #f6f7fb 34%);
+}
+
+.zs-tile--full {
+  background: #f6f7fb;
+  opacity: 0.6;
+}
+
+/* Upload window */
+.zs-steps {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px;
+  background: #fafafc;
+  border-right: 1px solid var(--zs-line);
+}
+
+.zs-steps h4 {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zs-project {
+  margin-bottom: 18px;
+}
+
+.zs-steps ol {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zs-steps li {
+  display: flex;
+  gap: 9px;
+}
+
+.zs-steps li i {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.5px solid #cfcfd6;
+}
+
+.zs-steps li.is-done i {
+  border-color: var(--zs-green);
+  background: var(--zs-green);
+}
+
+.zs-steps li.is-current i {
+  border: 3px solid var(--zs-blue);
+  background: #fff;
+}
+
+.zs-steps li b {
+  display: block;
+  font-size: 10px;
+}
+
+.zs-steps li.is-done b {
+  color: var(--zs-green);
+}
+
+.zs-steps li small {
+  font-size: 9px;
+}
+
+.zs-progress {
+  margin-top: auto;
+}
+
+.zs-progress div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.zs-progress span {
+  display: block;
+  height: 4px;
+  margin: 4px 0;
+  border-radius: 999px;
+  background: #e1e1e7;
+}
+
+.zs-picked {
+  padding: 8px 10px;
+}
+
+/* Compact: smaller screenshots so one and a bit fit across the sheet */
+@media (max-width: 620px) {
+  .store-previews .zs-shot {
+    --zs-scale: 0.34;
+  }
+}

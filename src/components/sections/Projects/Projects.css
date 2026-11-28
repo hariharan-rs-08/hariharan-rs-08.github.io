@@ -1,0 +1,437 @@
+.project-carousel {
+  position: relative;
+  padding-top: 24px;
+}
+
+.project-carousel:focus-visible {
+  outline: 2px solid rgba(255, 155, 97, 0.85);
+  outline-offset: 6px;
+  border-radius: 16px;
+}
+
+.carousel-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.project-stage {
+  position: relative;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: 460px;
+  overflow: hidden;
+  overflow: clip visible;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.project-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.project-slide {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(680px, 62vw);
+  transform-origin: center center;
+}
+
+.project-stage .project-card:hover {
+  transform: none;
+}
+
+.project-stage .is-current .project-card:hover {
+  transform: translateY(-5px);
+}
+
+.project-stack {
+  position: relative;
+  height: var(--stack-height, 640px);
+  touch-action: none;
+  margin-bottom: 8px;
+}
+
+.project-stack-card {
+  position: absolute;
+  top: 36px;
+  left: 0;
+  right: 0;
+  transform-origin: center center;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease;
+}
+
+.project-stack.is-instant .project-stack-card,
+.project-stack.is-dragging .project-stack-card {
+  transition: none;
+}
+
+.project-carousel,
+.project-carousel * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.project-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  transition:
+    transform 0.25s,
+    border-color 0.25s;
+}
+
+.project-card {
+  cursor: pointer;
+}
+
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: #55515a;
+}
+
+.project-card:focus-visible {
+  outline: 2px solid rgba(255, 155, 97, 0.85);
+  outline-offset: 3px;
+}
+
+.project-top {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  color: #858894;
+  font: 9px var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.project-arrow {
+  font-size: 17px;
+  color: #8c8f99;
+}
+
+.project-content {
+  padding: 21px 22px 24px;
+}
+
+.project-content h3 {
+  font-size: 23px;
+  letter-spacing: -0.7px;
+  margin: 17px 0 8px;
+}
+
+.project-content p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #9fa1ab;
+  min-height: 65px;
+  margin: 0;
+}
+
+.project-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.project-footer .text-link {
+  margin-top: 0;
+}
+
+/* Project artwork */
+.project-art {
+  height: 210px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 50%, #34313c, #1c1e25 68%);
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 17px;
+  font: 9px var(--font-mono);
+  letter-spacing: 2px;
+  color: #a4a0a0;
+}
+
+/* ZhareHub artwork — palette taken from the logo (red #e32426, blue #246eb5) */
+.zhare-art {
+  --zh-red: #e32426;
+  --zh-blue: #246eb5;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(227, 36, 38, 0.3), transparent 45%),
+    radial-gradient(circle at 18% 88%, rgba(36, 110, 181, 0.42), transparent 52%),
+    linear-gradient(160deg, #182338, #15171d 78%);
+}
+
+.zhare-art .art-caption {
+  color: #9fb0cc;
+}
+
+.zhare-orbit {
+  position: absolute;
+  border-radius: 50%;
+  animation: zhare-spin 22s linear infinite;
+}
+
+.zhare-orbit-inner {
+  width: 170px;
+  height: 170px;
+  border: 1px solid rgba(36, 110, 181, 0.55);
+}
+
+.zhare-orbit-outer {
+  width: 262px;
+  height: 262px;
+  border: 1px dashed rgba(227, 36, 38, 0.4);
+  animation-duration: 34s;
+  animation-direction: reverse;
+}
+
+.zhare-dot {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+}
+
+.dot-blue {
+  background: var(--zh-blue);
+  box-shadow: 0 0 12px var(--zh-blue);
+}
+
+.dot-red {
+  background: var(--zh-red);
+  box-shadow: 0 0 12px var(--zh-red);
+}
+
+.zhare-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(6px);
+  color: #dfe6f3;
+  font: 9px var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.zhare-chip::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--zh-blue);
+}
+
+.chip-qr::before {
+  background: var(--zh-red);
+}
+
+.chip-ipa {
+  top: 34px;
+  left: 17%;
+}
+
+.chip-qr {
+  top: 52px;
+  right: 17%;
+}
+
+.chip-link {
+  bottom: 52px;
+  right: 24%;
+}
+
+@keyframes zhare-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zhare-orbit {
+    animation: none;
+  }
+}
+
+.app-icon {
+  width: 90px;
+  height: 90px;
+  border-radius: 23px;
+  background: #ffffff;
+  display: grid;
+  place-items: center;
+  color: #242026;
+  font-size: 27px;
+  font-weight: 800;
+  box-shadow:
+    0 18px 50px rgba(36, 110, 181, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.25);
+  z-index: 2;
+  position: relative;
+}
+
+.app-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 23px;
+  object-fit: cover;
+  background: #ffffff;
+}
+
+.app-icon img.logo-contain {
+  object-fit: contain;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.chip-left {
+  top: 28px;
+  left: 8%;
+}
+
+.chip-right {
+  top: 36px;
+  right: 8%;
+}
+
+.chip-low {
+  bottom: 46px;
+  left: 18%;
+}
+
+.chip-accent::before {
+  background: var(--zh-red);
+}
+
+.zhare-web-art,
+.facimap-art,
+.zorro-art,
+.visitor-art {
+  --zh-red: #e42527;
+  --zh-blue: #226db4;
+}
+
+.zhare-web-art {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(34, 109, 180, 0.38), transparent 46%),
+    radial-gradient(circle at 16% 86%, rgba(228, 37, 39, 0.22), transparent 48%),
+    linear-gradient(165deg, #1a2433, #14161c 76%);
+}
+
+.facimap-art {
+  background:
+    radial-gradient(circle at 50% 42%, rgba(228, 37, 39, 0.22), transparent 36%),
+    radial-gradient(circle at 18% 80%, rgba(34, 109, 180, 0.4), transparent 50%),
+    linear-gradient(160deg, #1c2430, #14161c 74%);
+}
+
+.zorro-art {
+  background:
+    radial-gradient(circle at 72% 22%, rgba(34, 109, 180, 0.45), transparent 42%),
+    radial-gradient(circle at 28% 78%, rgba(228, 37, 39, 0.28), transparent 46%),
+    linear-gradient(155deg, #121820, #101114 78%);
+}
+
+.visitor-art {
+  background:
+    radial-gradient(circle at 70% 20%, rgba(34, 109, 180, 0.4), transparent 44%),
+    radial-gradient(circle at 24% 82%, rgba(228, 37, 39, 0.26), transparent 48%),
+    linear-gradient(160deg, #17202c, #14161c 76%);
+}
+
+.zhare-web-art .art-caption,
+.facimap-art .art-caption,
+.zorro-art .art-caption,
+.visitor-art .art-caption {
+  color: #9fb0cc;
+}
+
+.isign-art {
+  background: radial-gradient(ellipse at 50% 50%, #282d40, #1b1d24 70%);
+}
+
+.device {
+  width: 106px;
+  height: 150px;
+  border: 3px solid #858a9a;
+  border-radius: 18px;
+  padding: 7px;
+  background: #11141a;
+  box-shadow: 0 15px 40px #0008;
+  transform: rotate(-7deg);
+}
+
+.device-screen {
+  height: 100%;
+  border-radius: 11px;
+  background: linear-gradient(160deg, #30394b, #1b2532);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+
+.device-check {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #8bd6a5;
+  color: #18221d;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.device-screen span {
+  font-size: 9px;
+}
+
+.device-screen small {
+  font: 7px var(--font-mono);
+  color: #9da9bd;
+  letter-spacing: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-stack-card,
+  .project-slide {
+    transition: none;
+  }
+}
+
+@media (max-width: 620px) {
+  .project-art {
+    height: 190px;
+  }
+
+  .project-content p {
+    min-height: 0;
+  }
+}
