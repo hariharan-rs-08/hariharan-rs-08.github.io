@@ -17,7 +17,7 @@ export default function Hero() {
           <span className="gradient-text">Apple experiences.</span>
         </h1>
         <p className="hero-lede">
-          I'm an iOS developer focused on crafting clean, reliable apps with Swift and SwiftUI — from polished
+          I'm an iOS developer at Zoho Corporation, building native apps with Swift and SwiftUI, from polished
           interfaces to maintainable architecture.
         </p>
         <div className="hero-actions">
@@ -33,7 +33,7 @@ export default function Hero() {
             <b>{profile.experience}</b> years iOS experience
           </span>
           <i />
-          <span>{profile.location} · Open to opportunities</span>
+          <span>Zoho Corporation · {profile.location}</span>
         </div>
       </div>
 

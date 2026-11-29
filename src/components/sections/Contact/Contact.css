@@ -12,6 +12,20 @@
   margin: 20px 0 28px;
 }
 
+.contact-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 22px 0 0;
+  color: #9b9da7;
+  font-size: 13px;
+}
+
+.contact-details a {
+  color: inherit;
+}
+
 @media (max-width: 620px) {
   .contact-section {
     padding: 65px 10px 75px;
