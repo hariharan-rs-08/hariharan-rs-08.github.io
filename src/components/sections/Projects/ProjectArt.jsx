@@ -97,6 +97,29 @@ const artById = {
       ]}
     />
   ),
+  'zharehub-api': (project) => (
+    <LogoArt
+      project={project}
+      className="zhare-art"
+      caption="APP DISTRIBUTION API"
+      chips={[
+        { label: 'API', place: 'chip-left' },
+        { label: 'REST', place: 'chip-right', accent: true },
+        { label: 'ORG', place: 'chip-low' },
+      ]}
+    />
+  ),
+  suicore: () => (
+    <div className="project-art zhare-art">
+      <div className="app-icon suicore-mark" aria-hidden="true">
+        SC
+      </div>
+      <span className="zhare-chip chip-left">TOAST</span>
+      <span className="zhare-chip chip-right chip-accent">MENU</span>
+      <span className="zhare-chip chip-low">KEYCHAIN</span>
+      <span className="art-caption">SWIFTUI HELPERS</span>
+    </div>
+  ),
   visitor: (project) => (
     <LogoArt
       project={project}

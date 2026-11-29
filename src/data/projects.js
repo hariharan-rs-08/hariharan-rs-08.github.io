@@ -48,9 +48,33 @@ export const projects = [
     note: 'Engineering focus: IPA package inspection, provisioning-profile and Info.plist parsing, installation manifest generation, upload workflows and modular app architecture.',
   },
   {
+    id: 'zharehub-api',
+    featured: false,
+    index: '02 / SERVICE',
+    logo: zhareHubLogo,
+    title: 'ZhareHub Core',
+    tags: ['Java', 'REST'],
+    platforms: ['Web'],
+    summary:
+      'The Java service behind ZhareHub. It handles organizations, teams, invitations, and build sharing, and stores app artifacts for the Apple apps.',
+    subtitle: 'App distribution service',
+    category: 'Developer Tools',
+    status: 'In-house',
+    statusNote: 'Java service',
+    highlights: [
+      { title: 'REST API', text: 'Organizations, teams, members, invitations, and build sharing.' },
+      { title: 'Build storage', text: 'App artifacts are stored as objects and served back to the clients.' },
+      { title: 'Tenant data', text: 'Each organization keeps its own data space in PostgreSQL.' },
+    ],
+    description:
+      'ZhareHub Core is the Java service for the in-house app distribution platform. Clients upload and share builds through a REST API. The service covers organizations, teams, invitations, and build sharing, and it keeps each organization’s data separate.',
+    stack: ['Java', 'REST', 'PostgreSQL', 'Object storage', 'Tomcat', 'OAuth'],
+    note: 'The API is the backend for the ZhareHub Apple apps. Build binaries live in object storage, and organization data is isolated per tenant.',
+  },
+  {
     id: 'facimap',
     featured: false,
-    index: '02 / FACILITIES',
+    index: '03 / FACILITIES',
     logo: facimapLogo,
     title: 'Zoho FaciMap',
     tags: ['SwiftUI', 'UIKit'],
@@ -80,7 +104,7 @@ export const projects = [
   {
     id: 'zorroware',
     featured: false,
-    index: '03 / OPERATIONS',
+    index: '04 / OPERATIONS',
     logo: zorroWareLogo,
     title: 'ZorroWare',
     tags: ['SwiftUI', 'SwiftData'],
@@ -104,7 +128,7 @@ export const projects = [
   {
     id: 'visitor',
     featured: false,
-    index: '04 / VISITORS',
+    index: '05 / VISITORS',
     logo: visitorLogo,
     title: 'Visitor Management',
     tags: ['SwiftUI', 'iPad'],
@@ -130,5 +154,29 @@ export const projects = [
       'Visitor Management is an in-house iPad app for reception. Visitors can check themselves in, or a pre-registered visit can be opened by scanning a QR code. The check-in records a photo, a signature, and any devices brought in, and the visit is stored through Zoho Creator.',
     stack: ['Swift', 'SwiftUI', 'Zoho SSO', 'Zoho Creator', 'iPadOS'],
     note: 'The home screen offers self check-in and QR scan. A consent screen is shown before either flow, and the desk can be set to a location.',
+  },
+  {
+    id: 'suicore',
+    featured: false,
+    index: '06 / HELPER',
+    title: 'SUICore',
+    mark: 'SC',
+    tags: ['SwiftUI', 'Swift Package'],
+    platforms: ['iOS', 'macOS'],
+    summary:
+      'A shared Swift package of SwiftUI helpers: toasts, menus, pagination tabs, Keychain storage, logging, and file utilities.',
+    subtitle: 'SwiftUI helper library',
+    category: 'Developer Tools',
+    status: 'Library',
+    statusNote: 'Swift package',
+    highlights: [
+      { title: 'Toasts', text: 'A queued toast presenter for SwiftUI, with styles, actions, and a container modifier.' },
+      { title: 'Menus and tabs', text: 'A dropdown menu and pagination tabs that can be reused across screens.' },
+      { title: 'Shared utilities', text: 'Keychain storage, logging, file helpers, and network reachability, with no third-party dependencies.' },
+    ],
+    description:
+      'SUICore is a Swift package for SwiftUI apps on iOS and macOS. It collects the pieces that would otherwise be copied between projects: toast presentation, menus, pagination tabs, Keychain access, logging, and file helpers.',
+    stack: ['Swift', 'SwiftUI', 'UIKit', 'Swift Package Manager', 'Keychain', 'iOS', 'macOS'],
+    note: 'One module, imported as SUICore. The package has no external dependencies.',
   },
 ];

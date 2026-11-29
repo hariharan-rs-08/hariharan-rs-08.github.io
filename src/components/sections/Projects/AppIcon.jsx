@@ -12,9 +12,10 @@ export default function AppIcon({ project }) {
     );
   }
 
+  const mark = project.mark ?? project.title.slice(0, 2).toUpperCase();
   return (
-    <div className="store-icon store-icon--isignkit" role="img" aria-label={`${project.title} app icon`}>
-      <span>✓</span>
+    <div className="store-icon store-icon--mark" role="img" aria-label={`${project.title} mark`}>
+      <span>{mark}</span>
     </div>
   );
 }

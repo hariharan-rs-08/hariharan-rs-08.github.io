@@ -17,7 +17,7 @@ export default function Projects() {
             Projects with <span className="gradient-text">purpose.</span>
           </>
         }
-        description="Four in-house apps, from build distribution to visitor check-in."
+        description="In-house apps, the ZhareHub service, and a shared SwiftUI helper."
         stacked
       />
 

@@ -10,16 +10,16 @@ export const coreStack = [
     image: 'swift',
     colors: ['#ff8a3d', '#f0542d'],
     usage:
-      'The language behind all four apps. Networking uses async/await, and ZhareHub keeps its data writes on an actor so saves stay ordered and off the main thread.',
-    projects: ['ZhareHub', 'Zoho FaciMap', 'ZorroWare', 'Visitor Management'],
+      'The language behind the apps and SUICore. Networking uses async/await, and ZhareHub keeps its data writes on an actor so saves stay ordered and off the main thread.',
+    projects: ['ZhareHub', 'SUICore', 'Zoho FaciMap', 'ZorroWare', 'Visitor Management'],
   },
   {
     name: 'SwiftUI',
     icon: 'swiftui',
     colors: ['#4aa8ff', '#2a6df4'],
     usage:
-      'ZhareHub, ZorroWare and Visitor Management are built in SwiftUI, including the ZhareHub Mac app. In FaciMap, the newer permit, expense and approval modules are SwiftUI.',
-    projects: ['ZhareHub', 'Zoho FaciMap', 'ZorroWare', 'Visitor Management'],
+      'ZhareHub, ZorroWare and Visitor Management are built in SwiftUI, including the ZhareHub Mac app. SUICore packages shared SwiftUI pieces such as toasts, menus, and tabs. In FaciMap, the newer permit, expense and approval modules are SwiftUI.',
+    projects: ['ZhareHub', 'SUICore', 'Zoho FaciMap', 'ZorroWare', 'Visitor Management'],
   },
   {
     name: 'UIKit',
@@ -54,6 +54,7 @@ export const engineering = [
   { name: 'SOLID', note: 'Design principles' },
   { name: 'Design Patterns', note: 'Reusable solutions' },
   { name: 'REST APIs', note: 'Client–server contracts' },
+  { name: 'PostgreSQL', note: 'ZhareHub Core data' },
   { name: 'Networking', note: 'Reliable requests' },
 ];
 

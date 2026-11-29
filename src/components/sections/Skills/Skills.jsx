@@ -33,7 +33,7 @@ function breakableName(name) {
 }
 
 function appCount(projects) {
-  return projects.length === 1 ? '1 app' : `${projects.length} apps`;
+  return projects.length === 1 ? '1 project' : `${projects.length} projects`;
 }
 
 function StackAccordion({ items }) {

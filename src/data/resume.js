@@ -28,6 +28,10 @@ export const resume = {
       value: 'REST APIs, networking, OAuth, property lists, provisioning profiles',
     },
     {
+      label: 'Database',
+      value: 'PostgreSQL',
+    },
+    {
       label: 'Exploring',
       value: 'Java, Spring Boot, Kotlin Multiplatform, OpenAPI, database design',
     },
@@ -41,6 +45,8 @@ export const resume = {
       'Built four native apps: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',
       'Shipped features with Swift, SwiftUI, UIKit, SwiftData, and Core Data on iOS, iPadOS, and macOS.',
       'Integrated REST APIs, Zoho sign-in, provisioning profiles, and installation manifests.',
+      'Built the ZhareHub Java service for organizations, teams, invitations, and build sharing, with PostgreSQL and object storage.',
+      'Built SUICore, a shared Swift package of SwiftUI helpers for toasts, menus, Keychain storage, and file utilities.',
     ],
   },
   education: [
@@ -66,6 +72,25 @@ export const resume = {
         'Designed the workflow for uploading, managing, and distributing iOS builds.',
         'Inspected IPA packages, provisioning profiles, and Info.plist metadata, and generated installation manifests.',
         'Shipped direct installation, QR codes, and shareable installation links.',
+      ],
+    },
+    {
+      title: 'ZhareHub Core',
+      context: 'Java service for the app distribution platform',
+      stack: 'Java, REST, PostgreSQL, object storage',
+      highlights: [
+        'Built REST APIs for organizations, teams, members, invitations, and build sharing.',
+        'Stored app artifacts in object storage for the Apple clients.',
+        'Kept each organization’s data in its own PostgreSQL space.',
+      ],
+    },
+    {
+      title: 'SUICore',
+      context: 'Shared SwiftUI helper package for iOS and macOS',
+      stack: 'Swift, SwiftUI, Swift Package Manager',
+      highlights: [
+        'Built a queued toast presenter, a dropdown menu, and pagination tabs for reuse across SwiftUI screens.',
+        'Added Keychain storage, logging, file helpers, and network reachability in one module with no third-party dependencies.',
       ],
     },
     {
