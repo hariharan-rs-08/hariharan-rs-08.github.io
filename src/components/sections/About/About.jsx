@@ -29,21 +29,35 @@ export default function About() {
   useEffect(() => {
     const record = recordRef.current;
     if (!record) return undefined;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      record.style.setProperty('--path', '1');
+      record.querySelectorAll('.about-node').forEach((node) => node.classList.add('is-reached'));
+      return undefined;
+    }
 
     let frame = 0;
     const update = () => {
       const rect = record.getBoundingClientRect();
-      const span = rect.height + window.innerHeight;
-      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
-      const nodes = record.querySelectorAll('.about-node');
+      const nodes = [...record.querySelectorAll('.about-node')];
       const first = nodes[0]?.getBoundingClientRect();
       const last = nodes[nodes.length - 1]?.getBoundingClientRect();
-      if (first && last) {
-        record.style.setProperty('--path-top', `${first.top + first.height / 2 - rect.top}px`);
-        record.style.setProperty('--path-bottom', `${rect.bottom - (last.top + last.height / 2)}px`);
-      }
+      if (!first || !last) return;
+
+      const firstCenter = first.top + first.height / 2;
+      const lastCenter = last.top + last.height / 2;
+      record.style.setProperty('--path-top', `${firstCenter - rect.top}px`);
+      record.style.setProperty('--path-bottom', `${rect.bottom - lastCenter}px`);
+
+      const travel = lastCenter - firstCenter || 1;
+      const reached = window.innerHeight - firstCenter;
+      const progress = Math.min(1, Math.max(0, reached / travel));
       record.style.setProperty('--path', progress.toFixed(3));
+
+      nodes.forEach((node) => {
+        const box = node.getBoundingClientRect();
+        const along = (box.top + box.height / 2 - firstCenter) / travel;
+        node.classList.toggle('is-reached', progress >= along - 0.001);
+      });
     };
     const onScroll = () => {
       cancelAnimationFrame(frame);
@@ -53,10 +67,14 @@ export default function About() {
     update();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    window.addEventListener('scrollend', update);
+    window.addEventListener('touchend', update, { passive: true });
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scrollend', update);
+      window.removeEventListener('touchend', update);
     };
   }, []);
 

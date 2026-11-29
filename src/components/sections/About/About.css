@@ -166,6 +166,12 @@
   border: 2px solid #ff8a3d;
   box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.16);
   justify-self: center;
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.about-node.is-reached {
+  background: #ff8a3d;
+  box-shadow: 0 0 0 4px rgba(255, 138, 61, 0.32);
 }
 
 .about-stop {
