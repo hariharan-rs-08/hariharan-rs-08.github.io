@@ -1,12 +1,64 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import SectionHeading from '../../common/SectionHeading/SectionHeading';
-import { mailto } from '../../../data/profile';
+import { mailto, profile } from '../../../data/profile';
+import { resume } from '../../../data/resume';
 import profilePhoto from '../../../assets/profile.jpg';
 import memoji from '../../../assets/memoji.png';
 import './About.css';
 
+const pathStops = [
+  {
+    kind: 'Experience',
+    title: resume.experience.title,
+    detail: resume.experience.org,
+    when: `${resume.experience.dates} · ${resume.experience.location}`,
+    phone: profile.phone,
+  },
+  ...resume.education.map((item) => ({
+    kind: 'Education',
+    title: item.degree,
+    detail: `${item.school}, ${item.place}`,
+    when: item.dates,
+  })),
+];
+
 export default function About() {
   const [showMemoji, setShowMemoji] = useState(false);
+  const recordRef = useRef(null);
+
+  useEffect(() => {
+    const record = recordRef.current;
+    if (!record) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let frame = 0;
+    const update = () => {
+      const rect = record.getBoundingClientRect();
+      const span = rect.height + window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (window.innerHeight - rect.top) / span));
+      const nodes = record.querySelectorAll('.about-node');
+      const first = nodes[0]?.getBoundingClientRect();
+      const last = nodes[nodes.length - 1]?.getBoundingClientRect();
+      if (first && last) {
+        record.style.setProperty('--path-top', `${first.top + first.height / 2 - rect.top}px`);
+        record.style.setProperty('--path-bottom', `${rect.bottom - (last.top + last.height / 2)}px`);
+      }
+      record.style.setProperty('--path', progress.toFixed(3));
+    };
+    const onScroll = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, []);
 
   return (
     <section className="section-wrap section-block about-section" id="about">
@@ -63,6 +115,30 @@ export default function About() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="about-record" ref={recordRef}>
+        <div className="about-path" aria-hidden="true">
+          <span />
+        </div>
+        <ol>
+          {pathStops.map((stop) => (
+            <li key={stop.detail}>
+              <span className="about-node" aria-hidden="true" />
+              <div className="about-stop">
+                <p className="eyebrow">{stop.kind}</p>
+                <h3>{stop.title}</h3>
+                <p>{stop.detail}</p>
+                <p>{stop.when}</p>
+                {stop.phone ? (
+                  <p>
+                    <a href={`tel:${stop.phone.replace(/\s/g, '')}`}>{stop.phone}</a>
+                  </p>
+                ) : null}
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

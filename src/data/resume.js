@@ -3,9 +3,10 @@ export const resume = {
   role: 'iOS Developer',
   contact: [
     { label: 'Email', value: 'hariharan.rs@icloud.com', href: 'mailto:hariharan.rs@icloud.com' },
+    { label: 'Phone', value: '+91 9080490700', href: 'tel:+919080490700' },
     { label: 'Location', value: 'India' },
-    { label: 'GitHub', value: 'github.com/hariharan-rs-08', href: 'https://github.com/hariharan-rs-08' },
     { label: 'Portfolio', value: 'hariharan-rs-08.github.io', href: 'https://hariharan-rs-08.github.io' },
+    { label: 'GitHub', value: 'github.com/hariharan-rs-08', href: 'https://github.com/hariharan-rs-08' },
   ],
   summary:
     'iOS developer with 3+ years of experience building native applications for iOS, iPadOS, and macOS. Focused on Swift, SwiftUI, UIKit, SwiftData, and Core Data, with MVVM architecture, REST API integration, and maintainable app structure.',
@@ -33,13 +34,29 @@ export const resume = {
   ],
   experience: {
     title: 'iOS Developer',
-    context: 'In-house Apple platform products, India',
+    org: 'Zoho Corporation Pvt. Ltd.',
+    location: 'India',
+    dates: '2023 - Present',
     highlights: [
       'Built four native apps: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',
       'Shipped features with Swift, SwiftUI, UIKit, SwiftData, and Core Data on iOS, iPadOS, and macOS.',
       'Integrated REST APIs, Zoho sign-in, provisioning profiles, and installation manifests.',
     ],
   },
+  education: [
+    {
+      degree: 'B.Tech Information Technology',
+      school: 'Kings Engineering College',
+      place: 'Sriperumbudur - Irungattukottai',
+      dates: '2022 - 2023',
+    },
+    {
+      degree: 'B.Tech Information Technology',
+      school: 'K.L.N College of Information Technology',
+      place: 'Pottapalayam - Sivaganga',
+      dates: '2019 - 2022',
+    },
+  ],
   projects: [
     {
       title: 'ZhareHub',

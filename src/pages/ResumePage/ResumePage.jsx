@@ -1,6 +1,54 @@
 import { resume } from '../../data/resume';
 import './ResumePage.css';
 
+function ContactIcon({ name }) {
+  if (name === 'Email') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6.5h18v11H3z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path d="M4 7.5 12 13l8-5.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      </svg>
+    );
+  }
+  if (name === 'Phone') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M8 3.5h3.2l1.1 3.2-1.8 1.1a12 12 0 0 0 5.7 5.7l1.1-1.8 3.2 1.1V16a2 2 0 0 1-2.2 2A14.5 14.5 0 0 1 6 6.7 2 2 0 0 1 8 3.5z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (name === 'Location') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 21s6-5.4 6-10a6 6 0 1 0-12 0c0 4.6 6 10 6 10z" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="12" cy="11" r="2" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (name === 'GitHub') {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          fill="currentColor"
+          d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.86v2.76c0 .26.18.58.69.48A10 10 0 0 0 12 2.2z"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.07.07l2.12-2.12a5 5 0 0 0-7.07-7.07L10.7 5.3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M14 11a5 5 0 0 0-7.07-.07L4.8 13.05a5 5 0 0 0 7.07 7.07l1.41-1.41" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function ResumePage() {
   return (
     <div className="resume-page">
@@ -14,64 +62,84 @@ export default function ResumePage() {
       </div>
 
       <article className="paper">
-        <header className="resume-header">
+        <header className="resume-banner">
           <h1>{resume.name}</h1>
           <p className="role">{resume.role}</p>
           <ul className="contact">
             {resume.contact.map((item) => (
               <li key={item.label}>
-                <span className="contact-label">{item.label}</span>
+                <ContactIcon name={item.label} />
                 {item.href ? <a href={item.href}>{item.value}</a> : <span>{item.value}</span>}
               </li>
             ))}
           </ul>
         </header>
 
-        <section>
-          <h2>Summary</h2>
-          <p>{resume.summary}</p>
-        </section>
+        <div className="resume-body">
+          <section>
+            <h2>Summary</h2>
+            <p>{resume.summary}</p>
+          </section>
 
-        <section>
-          <h2>Skills</h2>
-          <ul className="skills">
-            {resume.skills.map((skill) => (
-              <li key={skill.label}>
-                <strong>{skill.label}:</strong> {skill.value}
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section>
-          <h2>Experience</h2>
-          <div className="role-block">
-            <h3>{resume.experience.title}</h3>
-            <p className="role-meta">{resume.experience.context}</p>
-            <ul>
+          <section>
+            <h2>Experience</h2>
+            <div className="role-line">
+              <h3>
+                {resume.experience.title}, <em>{resume.experience.org}</em>
+              </h3>
+              <span>{resume.experience.dates}</span>
+            </div>
+            <ul className="sentences">
               {resume.experience.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
+                <li key={highlight}>{highlight} </li>
               ))}
             </ul>
-          </div>
-        </section>
+          </section>
 
-        <section>
-          <h2>Projects</h2>
-          {resume.projects.map((project) => (
-            <div className="role-block" key={project.title}>
-              <h3>{project.title}</h3>
-              <p className="role-meta">
-                {project.context}. {project.stack}.
-              </p>
-              <ul>
-                {project.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </section>
+          <section>
+            <h2>Education</h2>
+            {resume.education.map((item) => (
+              <div className="role-block" key={item.school}>
+                <div className="role-line">
+                  <h3>{item.degree}</h3>
+                  <span>{item.dates}</span>
+                </div>
+                <p className="school">
+                  {item.school}, {item.place}
+                </p>
+              </div>
+            ))}
+          </section>
+
+          <section>
+            <h2>Skills</h2>
+            <ul className="skills">
+              {resume.skills.map((skill) => (
+                <li key={skill.label}>
+                  <strong>{skill.label}</strong>
+                  <span>{skill.value}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          <section>
+            <h2>Projects</h2>
+            {resume.projects.map((project) => (
+              <div className="role-block" key={project.title}>
+                <h3>{project.title}</h3>
+                <ul className="sentences">
+                  <li>
+                    {project.context}. {project.stack}.{' '}
+                  </li>
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight} </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </section>
+        </div>
       </article>
     </div>
   );

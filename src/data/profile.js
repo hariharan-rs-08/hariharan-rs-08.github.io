@@ -2,6 +2,7 @@ export const profile = {
   name: 'Hariharan',
   role: 'iOS Developer',
   email: 'hariharan.rs@icloud.com',
+  phone: '+91 9080490700',
   experience: '3+',
   location: 'India',
 };
