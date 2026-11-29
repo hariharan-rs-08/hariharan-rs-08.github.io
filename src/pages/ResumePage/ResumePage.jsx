@@ -4,46 +4,66 @@ import './ResumePage.css';
 export default function ResumePage() {
   return (
     <div className="resume-page">
-      <title>Résumé — iOS Developer</title>
-      <main className="paper">
-        <div className="toolbar">
-          <span>RÉSUMÉ PREVIEW</span>
-          <button type="button" className="glass-capsule" onClick={() => window.print()}>
-            Print / Save as PDF ↗
-          </button>
-        </div>
+      <title>{`Résumé — ${resume.name}`}</title>
 
+      <div className="toolbar">
+        <span>Résumé</span>
+        <button type="button" className="glass-capsule" onClick={() => window.print()}>
+          Print / Save as PDF <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+
+      <article className="paper">
         <header className="resume-header">
-          <div>
-            <h1>{resume.name}</h1>
-            <p className="role">{resume.role}</p>
-          </div>
-          <div className="contact">
-            {resume.contact.map((line) => (
-              <div key={line}>{line}</div>
+          <h1>{resume.name}</h1>
+          <p className="role">{resume.role}</p>
+          <ul className="contact">
+            {resume.contact.map((item) => (
+              <li key={item.label}>
+                <span className="contact-label">{item.label}</span>
+                {item.href ? <a href={item.href}>{item.value}</a> : <span>{item.value}</span>}
+              </li>
             ))}
-          </div>
+          </ul>
         </header>
 
         <section>
-          <h2>PROFILE</h2>
-          <p>{resume.profile}</p>
+          <h2>Summary</h2>
+          <p>{resume.summary}</p>
         </section>
 
         <section>
-          <h2>TECHNICAL SKILLS</h2>
-          {resume.skills.map((skill) => (
-            <p key={skill.label}>
-              <b>{skill.label}:</b> {skill.value}
-            </p>
-          ))}
+          <h2>Skills</h2>
+          <ul className="skills">
+            {resume.skills.map((skill) => (
+              <li key={skill.label}>
+                <strong>{skill.label}:</strong> {skill.value}
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>
-          <h2>SELECTED PROJECTS</h2>
+          <h2>Experience</h2>
+          <div className="role-block">
+            <h3>{resume.experience.title}</h3>
+            <p className="role-meta">{resume.experience.context}</p>
+            <ul>
+              {resume.experience.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section>
+          <h2>Projects</h2>
           {resume.projects.map((project) => (
-            <div key={project.title}>
+            <div className="role-block" key={project.title}>
               <h3>{project.title}</h3>
+              <p className="role-meta">
+                {project.context}. {project.stack}.
+              </p>
               <ul>
                 {project.highlights.map((highlight) => (
                   <li key={highlight}>{highlight}</li>
@@ -52,31 +72,7 @@ export default function ResumePage() {
             </div>
           ))}
         </section>
-
-        <section>
-          <h2>EXPERIENCE</h2>
-          {resume.experience.map((job) => (
-            <div key={job.role}>
-              <p>
-                <b>{job.role}</b> · {job.dates}
-              </p>
-              <p>{job.summary}</p>
-            </div>
-          ))}
-        </section>
-
-        <section>
-          <h2>EDUCATION</h2>
-          {resume.education.map((entry) => (
-            <p key={entry}>{entry}</p>
-          ))}
-        </section>
-
-        <p className="footnote">
-          Before sharing, replace every bracketed placeholder with accurate personal details and verify all experience
-          and project claims.
-        </p>
-      </main>
+      </article>
     </div>
   );
 }

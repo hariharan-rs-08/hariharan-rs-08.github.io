@@ -3,6 +3,7 @@ import TagList from '../../common/TagList/TagList';
 import AppIcon from './AppIcon';
 import ZhareHubShot from './ZhareHubShots';
 import FaciMapShot from './FaciMapShots';
+import VisitorShot from './VisitorShots';
 import { mailto, profile } from '../../../data/profile';
 import './ProjectDialog.css';
 
@@ -123,6 +124,8 @@ export default function ProjectDialog({ project, onClose }) {
                 ? project.shots.map((shot) =>
                     project.id === 'facimap' ? (
                       <FaciMapShot key={shot.id} id={shot.id} label={shot.label} />
+                    ) : project.id === 'visitor' ? (
+                      <VisitorShot key={shot.id} id={shot.id} label={shot.label} />
                     ) : (
                       <ZhareHubShot key={shot.id} id={shot.id} label={shot.label} />
                     ),

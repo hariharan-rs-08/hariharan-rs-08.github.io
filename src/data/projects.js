@@ -120,6 +120,12 @@ export const projects = [
       { title: 'QR check-in', text: 'Scan a pre-registration code to open that visitor and check them in.' },
       { title: 'Visit record', text: 'Photo, signature, and devices carried in are saved with the visit.' },
     ],
+    shots: [
+      { id: 'welcome', label: 'Visitor Management welcome screen with admin and customer login' },
+      { id: 'home', label: 'Visitor Management home with self check-in and QR scan' },
+      { id: 'checkin', label: 'Visitor self check-in form with photo, signature, and visit details' },
+      { id: 'settings', label: 'Visitor Management settings and about screen' },
+    ],
     description:
       'Visitor Management is an in-house iPad app for reception. Visitors can check themselves in, or a pre-registered visit can be opened by scanning a QR code. The check-in records a photo, a signature, and any devices brought in, and the visit is stored through Zoho Creator.',
     stack: ['Swift', 'SwiftUI', 'Zoho SSO', 'Zoho Creator', 'iPadOS'],
