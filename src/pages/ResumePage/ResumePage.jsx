@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 import { DownloadSimple } from '@phosphor-icons/react';
 import { resume } from '../../data/resume';
+import { buildResumePdf } from './exportResumePdf';
 import './ResumePage.css';
 
 function ContactIcon({ name }) {
@@ -66,24 +65,9 @@ function ContactIcon({ name }) {
 
 const resumeFileName = `${resume.name.replace(/\s+/g, '-')}-Resume.pdf`;
 
-async function downloadResume(paper) {
-  paper.classList.add('is-exporting');
-  await document.fonts?.ready;
-  try {
-    const canvas = await html2canvas(paper, {
-      scale: 2,
-      backgroundColor: '#ffffff',
-      useCORS: true,
-      windowWidth: 1200,
-    });
-    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-    const pageW = pdf.internal.pageSize.getWidth();
-    const pageH = pdf.internal.pageSize.getHeight();
-    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH);
-    pdf.save(resumeFileName);
-  } finally {
-    paper.classList.remove('is-exporting');
-  }
+function downloadResume() {
+  const { pdf } = buildResumePdf(resume);
+  pdf.save(resumeFileName);
 }
 
 const primaryLabels = new Set(['Email', 'Phone']);
@@ -98,12 +82,11 @@ export default function ResumePage() {
   const linkContacts = resume.contact.filter((item) => linkLabels.has(item.label));
   const locationContact = resume.contact.find((item) => item.label === 'Location');
 
-  const savePdf = async () => {
-    const paper = paperRef.current;
-    if (!paper || saving) return;
+  const savePdf = () => {
+    if (saving) return;
     setSaving(true);
     try {
-      await downloadResume(paper);
+      downloadResume();
     } finally {
       setSaving(false);
     }
