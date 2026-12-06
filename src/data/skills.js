@@ -54,7 +54,6 @@ export const engineering = [
   { name: 'SOLID', note: 'Design principles' },
   { name: 'Design Patterns', note: 'Reusable solutions' },
   { name: 'REST APIs', note: 'Client–server contracts' },
-  { name: 'PostgreSQL', note: 'ZhareHub Core data' },
   { name: 'Networking', note: 'Reliable requests' },
 ];
 

@@ -1,230 +1,501 @@
 .resume-page {
   min-height: 100vh;
-  padding: 28px 0 48px;
-  background: #e7e4de;
-  color: #1c1c1c;
+  padding: 24px 16px 48px;
+  background: #e9e6e0;
+  color: #181a1f;
   font-family: var(--font-sans);
-  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
   hyphens: manual;
 }
 
 .resume-page .toolbar {
-  width: min(780px, calc(100% - 32px));
-  margin: 0 auto 16px;
+  width: min(210mm, 100%);
+  margin: 0 auto 14px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  color: #5e5a54;
+  gap: 10px 16px;
+  color: #55524b;
   font: 12px var(--font-mono);
-  letter-spacing: 0.04em;
 }
 
-.resume-page .toolbar button {
-  --glass-bg: #1c1b19;
-  --glass-border: #1c1b19;
-  padding: 9px 14px;
-  color: #f6f3ee;
+.toolbar-back {
+  color: #2b2926;
   font-weight: 600;
-  letter-spacing: 0;
-  box-shadow: none;
+  text-decoration: none;
 }
 
-.resume-page .toolbar button span {
-  margin-left: 6px;
+.toolbar-back:hover {
+  color: #e86614;
 }
 
+.toolbar-spec {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: #6d6960;
+}
+
+.toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resume-page .toolbar-btn.glass-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  font: 600 12px/1 var(--font-sans);
+  color: #1c1b19;
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.42));
+  --glass-border: rgba(255, 255, 255, 0.82);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 24px rgba(40, 32, 22, 0.14);
+}
+
+.resume-page .toolbar-btn.glass-capsule:hover:not(:disabled) {
+  transform: scale(1.04);
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.resume-page .toolbar-btn.glass-capsule:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.resume-page .toolbar-btn.glass-capsule:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Exact 1-sheet A4 surface (210mm × 297mm) */
 .resume-page .paper {
-  width: min(780px, calc(100% - 32px));
+  width: 210mm;
+  height: 297mm;
   margin: 0 auto;
-  background: #fff;
-  box-shadow: 0 18px 50px rgba(40, 32, 22, 0.08);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow:
+    0 24px 64px rgba(24, 26, 31, 0.14),
+    0 2px 10px rgba(24, 26, 31, 0.06);
 }
 
-.resume-banner {
-  background: #1b3a4b;
-  color: #fff;
-  padding: 28px 36px 20px;
+/* Top executive header band with clear priority hierarchy */
+.a4-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px 22px;
+  align-items: center;
+  padding: 10mm 13mm 9mm;
+  background: #14171f;
+  color: #ffffff;
+  border-bottom: 3px solid #ff8a3d;
 }
 
-.resume-page h1 {
+.a4-header h1 {
   margin: 0;
-  color: #f4efe8;
-  font-size: 34px;
-  font-weight: 650;
+  font-size: 29px;
+  font-weight: 750;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.04;
+  color: #ffffff;
 }
 
-.resume-page .role {
-  margin: 4px 0 0;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-}
-
-.resume-page .contact {
+.a4-role-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 16px;
-  margin: 12px 0 0;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+.a4-role {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #ffb16e;
+}
+
+.a4-exp-badge {
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 138, 61, 0.42);
+  background: rgba(255, 138, 61, 0.14);
+  font: 600 9px/1.2 var(--font-mono);
+  color: #ffd3b0;
+  letter-spacing: 0.02em;
+}
+
+.a4-location {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin: 6px 0 0;
+  font-size: 10px;
+  color: #9aa0ae;
+}
+
+.a4-location svg {
+  width: 11px;
+  height: 11px;
+  color: #848b9b;
+  flex-shrink: 0;
+}
+
+.a4-contact-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+
+/* Priority 1: Direct Email & Phone */
+.a4-contact-primary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.resume-page .contact li {
+.a4-contact-primary a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #fff;
-  font-size: 12.5px;
-  line-height: 1.3;
+  gap: 7px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-decoration: none;
 }
 
-.resume-page .contact svg {
-  width: 13px;
-  height: 13px;
+.a4-contact-primary svg {
+  width: 12.5px;
+  height: 12.5px;
   flex-shrink: 0;
-  color: #fff;
+  color: #ff9b61;
 }
 
-.resume-page .contact a,
-.resume-page .contact span {
-  color: #fff;
+/* Priority 2: Portfolio & LinkedIn links */
+.a4-contact-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.resume-page .contact a {
+.a4-contact-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 9.6px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: #c2c7d4;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.a4-contact-links svg {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+  color: #9ba2b2;
+}
+
+.a4-contact-primary a:hover,
+.a4-contact-links a:hover {
   text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
-.resume-body {
-  padding: 8px 36px 36px;
+/* Two-column A4 body */
+.a4-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 62mm;
 }
 
-.resume-page section {
-  margin-top: 18px;
+.a4-main {
+  padding: 8.5mm 9.5mm 9mm 13mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 5mm;
 }
 
-.resume-page h2 {
-  margin: 0 0 8px;
-  padding-bottom: 3px;
-  border-bottom: 1.5px solid #1c1c1c;
-  font-size: 13px;
+.a4-side {
+  padding: 8.5mm 11mm 9mm 8mm;
+  background: #f7f8fa;
+  border-left: 1px solid #e6e8ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6mm;
+}
+
+.a4-section h2 {
+  margin: 0 0 7px;
+  padding-bottom: 3.5px;
+  border-bottom: 1.5px solid #181a1f;
+  font-size: 10px;
   font-weight: 750;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
+  color: #181a1f;
 }
 
-.resume-page h3 {
+.a4-summary {
   margin: 0;
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 11px;
+  line-height: 1.52;
+  color: #2b2e36;
 }
 
-.resume-page h3 em {
-  font-style: italic;
-  font-weight: 560;
-}
-
-.resume-page p,
-.resume-page li {
-  margin: 0;
-  font-size: 13.5px;
-  color: #242424;
-}
-
-.role-line {
+/* Experience */
+.a4-exp-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 16px;
+  gap: 10px;
+  margin-bottom: 5px;
 }
 
-.role-line span {
+.a4-exp-head h3 {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #14171f;
+}
+
+.a4-org {
+  margin: 2px 0 0;
+  font-size: 10.8px;
+  font-weight: 500;
+  color: #4f5460;
+}
+
+.a4-date {
   flex-shrink: 0;
-  font-size: 13.5px;
+  font: 600 9.5px/1 var(--font-mono);
+  color: #d6550a;
+  background: rgba(232, 102, 20, 0.08);
+  padding: 3.5px 8px;
+  border-radius: 999px;
 }
 
-.role-block {
-  margin-top: 12px;
-}
-
-.school {
-  margin-top: 2px;
-  color: #3a3a3a;
-}
-
-.role-block:first-of-type {
-  margin-top: 0;
-}
-
-.sentences {
-  margin: 6px 0 0;
-  padding-left: 18px;
+.a4-bullets {
+  margin: 4px 0 0;
+  padding-left: 15px;
   list-style: disc;
 }
 
-.sentences li {
-  display: list-item;
+.a4-bullets li {
   margin-top: 3px;
+  font-size: 10.6px;
+  line-height: 1.44;
+  color: #2c2f38;
 }
 
-.skills-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13.5px;
+.a4-bullets li::marker {
+  color: #e86614;
 }
 
-.skills-table th,
-.skills-table td {
-  border: 1px solid #d7d7d7;
-  padding: 7px 10px;
-  text-align: left;
-  vertical-align: top;
-  color: #242424;
-  font-weight: 400;
+/* Projects */
+.a4-projects {
+  display: flex;
+  flex-direction: column;
+  gap: 8.5px;
 }
 
-.skills-table th {
-  width: 32%;
+.a4-project {
+  padding-top: 7.5px;
+  border-top: 1px solid #eceef3;
+}
+
+.a4-project:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.a4-project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.a4-project-head h3 {
+  margin: 0;
+  font-size: 12px;
   font-weight: 700;
-  background: #f4f4f4;
+  color: #14171f;
 }
 
-@media (max-width: 600px) {
+.a4-project-context {
+  font-size: 10.2px;
+  font-weight: 500;
+  color: #5b606c;
+}
+
+.a4-project-stack {
+  margin: 2px 0 3px;
+  font: 500 9.4px/1.3 var(--font-mono);
+  color: #d6550a;
+}
+
+/* Sidebar: Skills, Education, Highlights */
+.a4-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a4-skill-group h3 {
+  margin: 0;
+  font-size: 10.6px;
+  font-weight: 700;
+  color: #14171f;
+}
+
+.a4-skill-group p {
+  margin: 2px 0 0;
+  font-size: 10.5px;
+  line-height: 1.44;
+  color: #3a3e49;
+}
+
+.a4-edu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.a4-edu h3 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #14171f;
+}
+
+.a4-edu-school {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #3a3e49;
+}
+
+.a4-edu-place {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: #5e6370;
+}
+
+.a4-highlights {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8.5px;
+}
+
+.a4-highlights li {
+  padding: 8.5px 10px;
+  border-radius: 7px;
+  background: #ffffff;
+  border: 1px solid #e4e7ee;
+}
+
+.a4-highlights strong {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #14171f;
+}
+
+.a4-highlights span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  line-height: 1.35;
+  color: #4f5460;
+}
+
+/* Force exact A4 geometry while capturing PDF even on mobile viewports */
+.resume-page .paper.is-exporting {
+  width: 210mm !important;
+  height: 297mm !important;
+  box-shadow: none !important;
+}
+
+/* Screen-only responsive adaptation when viewport is narrower than an A4 sheet */
+@media (max-width: 820px) {
   .resume-page {
-    padding: 12px 0 28px;
+    padding: 14px 12px 28px;
   }
 
-  .resume-banner,
-  .resume-body {
-    padding-left: 20px;
-    padding-right: 20px;
+  .resume-page .paper:not(.is-exporting) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
   }
 
-  .resume-page h1 {
-    font-size: 28px;
+  .resume-page .paper:not(.is-exporting) .a4-header {
+    grid-template-columns: 1fr;
+    padding: 20px 18px 16px;
   }
 
-  .resume-page .toolbar {
+  .resume-page .paper:not(.is-exporting) .a4-contact-stack {
     align-items: flex-start;
   }
 
-  .skills-table th {
-    width: 38%;
+  .resume-page .paper:not(.is-exporting) .a4-contact-links {
+    align-items: flex-start;
+  }
+
+  .resume-page .paper:not(.is-exporting) .a4-body {
+    grid-template-columns: 1fr;
+  }
+
+  .resume-page .paper:not(.is-exporting) .a4-main,
+  .resume-page .paper:not(.is-exporting) .a4-side {
+    padding: 18px;
+    border-left: 0;
+  }
+
+  .resume-page .paper:not(.is-exporting) .a4-side {
+    border-top: 1px solid #e6e8ee;
+  }
+
+  .resume-page .paper:not(.is-exporting) .a4-project-head {
+    flex-direction: column;
+    gap: 2px;
   }
 }
 
 @media print {
   body:has(.resume-page),
   .resume-page {
-    background: white;
+    background: #ffffff;
   }
 
   .resume-page {
     padding: 0;
+    min-height: 0;
   }
 
   .resume-page .toolbar {
@@ -232,28 +503,31 @@
   }
 
   .resume-page .paper {
-    width: 100%;
+    width: 210mm;
+    height: 297mm;
     margin: 0;
     box-shadow: none;
+    overflow: hidden;
   }
 
-  .resume-banner,
-  .skills-table th {
+  .a4-header,
+  .a4-side,
+  .a4-date,
+  .a4-exp-badge,
+  .a4-contact-primary a,
+  .a4-highlights li {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .resume-page a {
-    text-decoration: none;
-  }
-
-  .resume-page h2,
-  .role-block,
-  .role-line {
+  .a4-section,
+  .a4-project,
+  .a4-edu {
     break-inside: avoid;
   }
 
   @page {
-    margin: 12mm;
+    size: A4 portrait;
+    margin: 0;
   }
 }

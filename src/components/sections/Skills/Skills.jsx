@@ -123,14 +123,14 @@ export default function Skills() {
     <section className="section-wrap section-block" id="skills">
       <Reveal>
         <SectionHeading
-          eyebrow="TOOLKIT / 02"
+          eyebrow="ENGINEERING STACK"
           title={
             <>
               <span className="text-chrome">Built on a strong </span>
               <span className="gradient-text-anim">foundation.</span>
             </>
           }
-          description="Tools and concepts I use to build maintainable applications and explore new engineering challenges."
+          description="Languages, Apple frameworks, and architecture patterns I rely on to ship clean, maintainable software."
           stacked
         />
       </Reveal>

@@ -13,14 +13,14 @@ export default function Projects() {
     <section className="section-wrap section-block" id="work">
       <Reveal>
         <SectionHeading
-          eyebrow="SELECTED WORK / 01"
+          eyebrow="SHIPPED WORK"
           title={
             <>
               <span className="text-chrome">Projects with </span>
               <span className="gradient-text-anim">purpose.</span>
             </>
           }
-          description="In-house apps, the ZhareHub service, and a shared SwiftUI helper."
+          description="Native Apple apps, an internal build distribution platform, and a shared SwiftUI package built for daily use."
           stacked
         />
       </Reveal>

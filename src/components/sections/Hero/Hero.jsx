@@ -41,8 +41,9 @@ export default function Hero() {
           <p className="hero-lede">
             I'm an iOS developer at Zoho Corporation, building native apps with <strong>Swift</strong>,{' '}
             <strong>SwiftUI</strong>, <strong>SwiftData</strong>, and <strong>UIKit</strong>, from polished interfaces
-            to maintainable architecture. I focus on clear architecture, smooth performance, and experiences that feel
-            reliable and easy to use.
+            to maintainable architecture. I also build the Java backend, including the ZhareHub Cloud API, alongside
+            the iOS client. I focus on clear architecture, smooth performance, and experiences that feel reliable and
+            easy to use.
           </p>
         </Reveal>
 

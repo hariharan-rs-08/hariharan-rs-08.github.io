@@ -106,7 +106,7 @@ export default function Contact() {
 
       <div className="contact-header">
         <Reveal>
-          <div className="eyebrow">HAVE A PROJECT IN MIND?</div>
+          <div className="eyebrow">GET IN TOUCH</div>
         </Reveal>
         <Reveal delay={50}>
           <h2>
@@ -116,7 +116,7 @@ export default function Contact() {
         </Reveal>
         <Reveal delay={100}>
           <p className="contact-intro">
-            Have an iOS role, product idea, or engineering question? Drop a message straight from here or reach out directly.
+            Open to iOS engineering conversations, product collaborations, or a quick hello — write directly from here.
           </p>
         </Reveal>
       </div>

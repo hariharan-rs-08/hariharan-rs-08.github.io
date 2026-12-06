@@ -7,14 +7,13 @@ export const resume = {
     { label: 'Location', value: 'Madurai, Tamil Nadu, India' },
     { label: 'Portfolio', value: 'hariharan-rs-08.github.io', href: 'https://hariharan-rs-08.github.io' },
     { label: 'LinkedIn', value: 'linkedin.com/in/hari-haran-rs', href: 'https://www.linkedin.com/in/hari-haran-rs/' },
-    { label: 'GitHub', value: 'github.com/hariharan-rs-08', href: 'https://github.com/hariharan-rs-08' },
   ],
   summary:
-    'iOS developer with 3+ years of experience building native applications for iOS, iPadOS, and macOS. Focused on Swift, SwiftUI, UIKit, SwiftData, and Core Data, with MVVM architecture, REST API integration, and maintainable app structure.',
+    'iOS developer with 3+ years of experience building native applications for iOS, iPadOS, and macOS. Also develops the Java 17 backend, including the ZhareHub Cloud API and PostgreSQL, alongside the iOS client. Focused on Swift, SwiftUI, UIKit, SwiftData, and Core Data, with MVVM architecture, REST API integration, and maintainable app structure.',
   skills: [
     {
       label: 'Languages and frameworks',
-      value: 'Swift, SwiftUI, UIKit, SwiftData, Core Data',
+      value: 'Swift, SwiftUI, UIKit, SwiftData, Core Data, Java 17',
     },
     {
       label: 'Architecture',
@@ -38,7 +37,7 @@ export const resume = {
     },
     {
       label: 'Exploring',
-      value: 'Java 17, Spring Boot, OpenAPI',
+      value: 'Spring Boot, OpenAPI',
     },
   ],
   experience: {
@@ -48,6 +47,7 @@ export const resume = {
     dates: '2023 - Present',
     highlights: [
       'Shipped 4 in-house Apple apps since 2023: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',
+      'Built the ZhareHub iOS client and its cloud API in Java 17, using internal Zoho frameworks and PostgreSQL.',
       'Built those apps in Xcode with Swift, SwiftUI, UIKit, SwiftData, and Core Data for iOS, iPadOS, and macOS.',
       'Integrated REST APIs, Zoho sign-in, provisioning profiles, and installation manifests.',
       'Built SUICore as 1 shared Swift package with no third-party dependencies, and covered it with unit tests.',
@@ -70,15 +70,6 @@ export const resume = {
         'Designed the workflow for uploading, managing, and distributing iOS builds.',
         'Inspected IPA packages, provisioning profiles, and Info.plist metadata, and generated installation manifests.',
         'Shipped direct installation, QR codes, and shareable installation links.',
-      ],
-    },
-    {
-      title: 'SUICore',
-      context: 'Shared SwiftUI helper package for iOS and macOS',
-      stack: 'Swift, SwiftUI, Swift Package Manager',
-      highlights: [
-        'Built a queued toast presenter, a dropdown menu, and pagination tabs for reuse across SwiftUI screens.',
-        'Added Keychain storage, logging, file helpers, and network reachability in 1 module, with unit tests and no third-party dependencies.',
       ],
     },
     {
@@ -106,6 +97,15 @@ export const resume = {
       highlights: [
         'Built self check-in and QR scan for pre-registered visitors on iPad.',
         'Saved photo, signature, and devices carried in with the visit through Zoho Creator.',
+      ],
+    },
+    {
+      title: 'SUICore',
+      context: 'Shared SwiftUI helper package for iOS and macOS',
+      stack: 'Swift, SwiftUI, Swift Package Manager',
+      highlights: [
+        'Built a queued toast presenter, a dropdown menu, and pagination tabs for reuse across SwiftUI screens.',
+        'Added Keychain storage, logging, file helpers, and network reachability in 1 module, with unit tests and no third-party dependencies.',
       ],
     },
   ],

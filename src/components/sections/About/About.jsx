@@ -84,7 +84,7 @@ export default function About() {
     <section className="section-wrap section-block about-section" id="about">
       <Reveal>
         <SectionHeading
-          eyebrow="A LITTLE ABOUT ME / 03"
+          eyebrow="BACKGROUND"
           title={
             <>
               <span className="text-chrome">Curious by nature.</span>
@@ -92,6 +92,8 @@ export default function About() {
               <span className="gradient-text-anim">Engineer by choice.</span>
             </>
           }
+          description="How I approach software craft, the platforms I build for, and the path that brought me here."
+          stacked
         />
       </Reveal>
 
@@ -139,7 +141,8 @@ export default function About() {
                 platform.
               </p>
               <p>
-                Beyond iOS, I'm exploring backend engineering with Java and Spring Boot, along with Kotlin Multiplatform.
+                I work on both sides of the product. I build native iOS clients and the ZhareHub Cloud API in Java 17,
+                using internal Zoho frameworks and PostgreSQL.
               </p>
               <a className="text-link glass-capsule" href="#contact">
                 Start a conversation <span>↗</span>

@@ -1,5 +1,8 @@
-import { useEffect } from 'react';
-import { useSearchParams } from 'react-router';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import html2canvas from 'html2canvas';
+import { jsPDF } from 'jspdf';
+import { DownloadSimple } from '@phosphor-icons/react';
 import { resume } from '../../data/resume';
 import './ResumePage.css';
 
@@ -61,13 +64,61 @@ function ContactIcon({ name }) {
   );
 }
 
+const resumeFileName = `${resume.name.replace(/\s+/g, '-')}-Resume.pdf`;
+
+async function downloadResume(paper) {
+  paper.classList.add('is-exporting');
+  await document.fonts?.ready;
+  try {
+    const canvas = await html2canvas(paper, {
+      scale: 2,
+      backgroundColor: '#ffffff',
+      useCORS: true,
+      windowWidth: 1200,
+    });
+    const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
+    const pageW = pdf.internal.pageSize.getWidth();
+    const pageH = pdf.internal.pageSize.getHeight();
+    pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, pageW, pageH);
+    pdf.save(resumeFileName);
+  } finally {
+    paper.classList.remove('is-exporting');
+  }
+}
+
+const primaryLabels = new Set(['Email', 'Phone']);
+const linkLabels = new Set(['Portfolio', 'LinkedIn', 'GitHub']);
+
 export default function ResumePage() {
   const [searchParams] = useSearchParams();
+  const [saving, setSaving] = useState(false);
+  const paperRef = useRef(null);
+
+  const primaryContacts = resume.contact.filter((item) => primaryLabels.has(item.label));
+  const linkContacts = resume.contact.filter((item) => linkLabels.has(item.label));
+  const locationContact = resume.contact.find((item) => item.label === 'Location');
+
+  const savePdf = async () => {
+    const paper = paperRef.current;
+    if (!paper || saving) return;
+    setSaving(true);
+    try {
+      await downloadResume(paper);
+    } finally {
+      setSaving(false);
+    }
+  };
 
   useEffect(() => {
     if (searchParams.get('download') !== '1') return undefined;
-    const timer = window.setTimeout(() => window.print(), 150);
-    return () => window.clearTimeout(timer);
+    let cancelled = false;
+    const timer = window.setTimeout(() => {
+      if (!cancelled) savePdf();
+    }, 220);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [searchParams]);
 
   return (
@@ -75,83 +126,152 @@ export default function ResumePage() {
       <title>{`Resume — ${resume.name}`}</title>
 
       <div className="toolbar">
-        <span>Resume</span>
-        <button type="button" className="glass-capsule" onClick={() => window.print()}>
-          Print / Save as PDF <span aria-hidden="true">↗</span>
-        </button>
+        <Link to="/" className="toolbar-back">
+          ← Back to portfolio
+        </Link>
+        <span className="toolbar-spec">A4 · 210 × 297 mm · 1 Sheet</span>
+        <div className="toolbar-actions">
+          <button type="button" className="toolbar-btn glass-capsule" onClick={savePdf} disabled={saving}>
+            <DownloadSimple size={14} weight="bold" aria-hidden="true" />
+            {saving ? 'Downloading…' : 'Download PDF'}
+          </button>
+        </div>
       </div>
 
-      <article className="paper">
-        <header className="resume-banner">
-          <h1>{resume.name}</h1>
-          <p className="role">{resume.role}</p>
-          <ul className="contact">
-            {resume.contact.map((item) => (
-              <li key={item.label}>
-                <ContactIcon name={item.label} />
-                {item.href ? (
-                  <a href={item.href} aria-label={`${item.label}: ${item.value}`}>
-                    {item.value}
-                  </a>
-                ) : (
-                  <span>{item.value}</span>
-                )}
-              </li>
-            ))}
-          </ul>
-        </header>
-
-        <div className="resume-body">
-          <section>
-            <h2>Professional Summary</h2>
-            <p>{resume.summary}</p>
-          </section>
-
-          <section>
-            <h2>Professional Experience</h2>
-            <div className="role-line">
-              <h3>
-                {resume.experience.title}, <em>{resume.experience.org}</em>
-              </h3>
-              <span>{resume.experience.dates}</span>
+      <article className="paper" ref={paperRef}>
+        <header className="a4-header">
+          <div className="a4-identity">
+            <h1>{resume.name}</h1>
+            <div className="a4-role-row">
+              <p className="a4-role">{resume.role}</p>
+              <span className="a4-exp-badge">3+ Years Experience</span>
             </div>
-            <ul className="sentences">
-              {resume.experience.highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
+            {locationContact && (
+              <p className="a4-location">
+                <ContactIcon name="Location" />
+                <span>{locationContact.value}</span>
+              </p>
+            )}
+          </div>
+
+          <div className="a4-contact-stack">
+            <ul className="a4-contact-primary" aria-label="Direct contact">
+              {primaryContacts.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} aria-label={`${item.label}: ${item.value}`}>
+                    <ContactIcon name={item.label} />
+                    <span>{item.value}</span>
+                  </a>
+                </li>
               ))}
             </ul>
-          </section>
 
-          <section>
-            <h2>Skills</h2>
-            <table className="skills-table">
-              <tbody>
-                {resume.skills.map((skill) => (
-                  <tr key={skill.label}>
-                    <th scope="row">{skill.label}</th>
-                    <td>{skill.value}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </section>
+            <ul className="a4-contact-links" aria-label="Profiles">
+              {linkContacts.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} aria-label={`${item.label}: ${item.value}`}>
+                    <ContactIcon name={item.label} />
+                    <span>{item.value}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </header>
 
-          <section>
-            <h2>Projects</h2>
-            {resume.projects.map((project) => (
-              <div className="role-block" key={project.title}>
-                <h3>{project.title}</h3>
-                <ul className="sentences">
-                  <li>
-                    {project.context}. {project.stack}.
-                  </li>
-                  {project.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight}</li>
-                  ))}
-                </ul>
+        <div className="a4-body">
+          <div className="a4-main">
+            <section className="a4-section">
+              <h2>Professional Summary</h2>
+              <p className="a4-summary">{resume.summary}</p>
+            </section>
+
+            <section className="a4-section">
+              <h2>Professional Experience</h2>
+              <div className="a4-exp-head">
+                <div>
+                  <h3>{resume.experience.title}</h3>
+                  <p className="a4-org">
+                    {resume.experience.org} · {resume.experience.location}
+                  </p>
+                </div>
+                <span className="a4-date">{resume.experience.dates}</span>
               </div>
-            ))}
-          </section>
+              <ul className="a4-bullets">
+                {resume.experience.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            </section>
+
+            <section className="a4-section">
+              <h2>Selected Projects</h2>
+              <div className="a4-projects">
+                {resume.projects.map((project) => (
+                  <article className="a4-project" key={project.title}>
+                    <div className="a4-project-head">
+                      <h3>{project.title}</h3>
+                      <span className="a4-project-context">{project.context}</span>
+                    </div>
+                    <p className="a4-project-stack">{project.stack}</p>
+                    <ul className="a4-bullets">
+                      {project.highlights.map((highlight) => (
+                        <li key={highlight}>{highlight}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </div>
+
+          <aside className="a4-side">
+            <section className="a4-section">
+              <h2>Technical Skills</h2>
+              <div className="a4-skills">
+                {resume.skills.map((skill) => (
+                  <div className="a4-skill-group" key={skill.label}>
+                    <h3>{skill.label}</h3>
+                    <p>{skill.value}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {resume.education?.length > 0 && (
+              <section className="a4-section">
+                <h2>Education</h2>
+                {resume.education.map((item) => (
+                  <div className="a4-edu" key={`${item.school}-${item.dates}`}>
+                    <div className="a4-edu-head">
+                      <h3>{item.degree}</h3>
+                      <span className="a4-date">{item.dates}</span>
+                    </div>
+                    <p className="a4-edu-school">{item.school}</p>
+                    <p className="a4-edu-place">{item.place}</p>
+                  </div>
+                ))}
+              </section>
+            )}
+
+            <section className="a4-section">
+              <h2>Core Highlights</h2>
+              <ul className="a4-highlights">
+                <li>
+                  <strong>4 Production Apps</strong>
+                  <span>Shipped across iOS, iPadOS &amp; macOS</span>
+                </li>
+                <li>
+                  <strong>Zero-Dependency SDK</strong>
+                  <span>SUICore Swift package with unit tests</span>
+                </li>
+                <li>
+                  <strong>Full-Stack Ownership</strong>
+                  <span>Swift clients + Java 17 / PostgreSQL APIs</span>
+                </li>
+              </ul>
+            </section>
+          </aside>
         </div>
       </article>
     </div>
