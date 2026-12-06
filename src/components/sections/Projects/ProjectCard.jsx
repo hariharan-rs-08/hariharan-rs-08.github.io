@@ -12,9 +12,18 @@ export default function ProjectCard({ project, onOpen, interactive = true }) {
     }
   };
 
+  const handlePointerMove = (event) => {
+    if (!interactive || event.pointerType !== 'mouse') return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = (((event.clientX - rect.left) / rect.width) * 100).toFixed(1);
+    const y = (((event.clientY - rect.top) / rect.height) * 100).toFixed(1);
+    event.currentTarget.style.setProperty('--mx', `${x}%`);
+    event.currentTarget.style.setProperty('--my', `${y}%`);
+  };
+
   return (
     <article
-      className={`project-card${project.featured ? ' featured' : ''}`}
+      className={`project-card edge-glow${project.featured ? ' featured' : ''}`}
       data-project-id={project.id}
       role={interactive ? 'button' : undefined}
       tabIndex={interactive ? 0 : -1}
@@ -23,6 +32,7 @@ export default function ProjectCard({ project, onOpen, interactive = true }) {
       aria-label={interactive ? `Explore ${project.title}` : undefined}
       onClick={interactive ? onOpen : undefined}
       onKeyDown={handleKeyDown}
+      onPointerMove={handlePointerMove}
     >
       <div className="project-top">
         <span className="project-index">{project.index}</span>

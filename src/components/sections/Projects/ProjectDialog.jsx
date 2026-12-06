@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import TagList from '../../common/TagList/TagList';
 import AppIcon from './AppIcon';
 import ZhareHubShot from './ZhareHubShots';
@@ -13,32 +13,128 @@ function getPlatformFacts(project) {
   return { value: first, caption: rest.join(' · '), list: project.platforms.join(' · ') };
 }
 
+function getSourceCardRect(projectId) {
+  if (!projectId) return null;
+  const el =
+    document.querySelector(`.is-current .project-card[data-project-id="${projectId}"]`) ??
+    document.querySelector(`.is-front .project-card[data-project-id="${projectId}"]`) ??
+    document.querySelector(`.project-card[data-project-id="${projectId}"]`);
+  return el ? el.getBoundingClientRect() : null;
+}
+
+function getZoomTransform(dialogRect, sourceRect) {
+  if (!sourceRect || !dialogRect.width || !dialogRect.height) {
+    return 'translate3d(0, 18px, 0) scale(0.84)';
+  }
+  const dx = sourceRect.left + sourceRect.width / 2 - (dialogRect.left + dialogRect.width / 2);
+  const dy = sourceRect.top + sourceRect.height / 2 - (dialogRect.top + dialogRect.height / 2);
+  const ratio = Math.min(sourceRect.width / dialogRect.width, sourceRect.height / dialogRect.height);
+  const scale = Math.max(0.42, Math.min(0.9, ratio));
+  return `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+}
+
+function prefersReducedMotion() {
+  return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /**
  * Project details presented like an App Store product page:
  * a sheet on compact screens, a centred card on wide screens.
  */
 // Height of the compact toolbar that appears once the page header has scrolled away.
 const TOOLBAR_HEIGHT = 68;
+const OPEN_DURATION = 380;
+const CLOSE_DURATION = 280;
 
 export default function ProjectDialog({ project, onClose }) {
   const dialogRef = useRef(null);
   const headerGetRef = useRef(null);
+  const animRef = useRef(null);
+  const closingRef = useRef(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const dialog = dialogRef.current;
+    if (!dialog) return;
+
     if (project && !dialog.open) {
+      closingRef.current = false;
+      dialog.classList.remove('is-closing');
+      animRef.current?.cancel();
+
       // Start focus on the close button: focusing the first link inside the scroller would
       // scroll the page while the sheet is still animating in.
       dialog.querySelector('.dialog-close').setAttribute('autofocus', '');
       dialog.showModal();
+
+      if (!prefersReducedMotion() && typeof dialog.animate === 'function') {
+        const dialogRect = dialog.getBoundingClientRect();
+        const sourceRect = getSourceCardRect(project.id);
+        const fromTransform = getZoomTransform(dialogRect, sourceRect);
+        const anim = dialog.animate(
+          [
+            { opacity: 0, transform: fromTransform, filter: 'blur(4px)' },
+            { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' },
+          ],
+          { duration: OPEN_DURATION, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'none' },
+        );
+        animRef.current = anim;
+      }
     }
-    if (!project && dialog.open) dialog.close();
+
+    if (!project && dialog.open) {
+      closingRef.current = false;
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    }
+
     setScrolled(false);
   }, [project]);
 
+  const requestClose = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (!dialog || !dialog.open || closingRef.current) return;
+
+    if (prefersReducedMotion() || typeof dialog.animate !== 'function') {
+      dialog.close();
+      return;
+    }
+
+    closingRef.current = true;
+    animRef.current?.cancel();
+    dialog.classList.add('is-closing');
+
+    const dialogRect = dialog.getBoundingClientRect();
+    const sourceRect = getSourceCardRect(project?.id);
+    const toTransform = getZoomTransform(dialogRect, sourceRect);
+
+    const anim = dialog.animate(
+      [
+        { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)', filter: 'blur(0px)' },
+        { opacity: 0, transform: toTransform, filter: 'blur(4px)' },
+      ],
+      { duration: CLOSE_DURATION, easing: 'cubic-bezier(0.32, 0.72, 0, 1)', fill: 'forwards' },
+    );
+    animRef.current = anim;
+
+    anim.finished
+      .catch(() => {})
+      .finally(() => {
+        if (!closingRef.current) return;
+        closingRef.current = false;
+        anim.cancel();
+        dialog.classList.remove('is-closing');
+        if (dialog.open) dialog.close();
+      });
+  }, [project]);
+
   const handleBackdropClick = (event) => {
-    if (event.target === event.currentTarget) event.currentTarget.close();
+    if (event.target === event.currentTarget) requestClose();
+  };
+
+  const handleCancel = (event) => {
+    event.preventDefault();
+    requestClose();
   };
 
   // Once the header's primary button scrolls under the toolbar, the toolbar takes over.
@@ -57,6 +153,7 @@ export default function ProjectDialog({ project, onClose }) {
       className={`project-dialog${scrolled ? ' is-scrolled' : ''}`}
       aria-label={project ? `${project.title} on the project page` : undefined}
       onClose={onClose}
+      onCancel={handleCancel}
       onClick={handleBackdropClick}
     >
       <button
@@ -64,9 +161,9 @@ export default function ProjectDialog({ project, onClose }) {
         className="sheet-grabber"
         aria-hidden="true"
         tabIndex={-1}
-        onClick={() => dialogRef.current.close()}
+        onClick={requestClose}
       />
-      <button type="button" className="dialog-close glass-capsule" aria-label="Close" onClick={() => dialogRef.current.close()}>
+      <button type="button" className="dialog-close glass-capsule" aria-label="Close" onClick={requestClose}>
         ×
       </button>
 

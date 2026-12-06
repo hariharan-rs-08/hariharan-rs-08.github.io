@@ -14,36 +14,41 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 22px;
   box-shadow: 0 30px 100px #000b;
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
-.project-dialog[open] {
-  animation: store-pop 0.34s cubic-bezier(0.2, 0.9, 0.3, 1);
+.project-dialog.is-closing {
+  pointer-events: none;
 }
 
 .project-dialog::backdrop {
   background: #08090bd9;
-  backdrop-filter: blur(5px);
+  backdrop-filter: blur(8px);
 }
 
 .project-dialog[open]::backdrop {
-  animation: store-fade 0.3s ease;
+  animation: store-fade 0.34s ease forwards;
 }
 
-@keyframes store-pop {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.96);
-  }
-}
-
-@keyframes store-sheet {
-  from {
-    transform: translateY(100%);
-  }
+.project-dialog.is-closing::backdrop {
+  animation: store-fade-out 0.28s ease forwards;
 }
 
 @keyframes store-fade {
   from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes store-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
     opacity: 0;
   }
 }
@@ -394,10 +399,6 @@
     border-radius: 22px 22px 0 0;
   }
 
-  .project-dialog[open] {
-    animation: store-sheet 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
-  }
-
   .sheet-grabber {
     display: block;
   }
@@ -506,7 +507,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .project-dialog[open],
-  .project-dialog[open]::backdrop {
+  .project-dialog[open]::backdrop,
+  .project-dialog.is-closing::backdrop {
     animation: none;
   }
 }

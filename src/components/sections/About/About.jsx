@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import Reveal from '../../common/Reveal/Reveal';
 import SectionHeading from '../../common/SectionHeading/SectionHeading';
-import { mailto, profile } from '../../../data/profile';
+import { profile } from '../../../data/profile';
 import { resume } from '../../../data/resume';
 import profilePhoto from '../../../assets/profile.jpg';
 import memoji from '../../../assets/memoji.png';
@@ -80,62 +81,75 @@ export default function About() {
 
   return (
     <section className="section-wrap section-block about-section" id="about">
-      <SectionHeading
-        eyebrow="A LITTLE ABOUT ME / 03"
-        title={
-          <>
-            Curious by nature.
-            <br />
-            <span className="gradient-text">Engineer by choice.</span>
-          </>
-        }
-      />
+      <Reveal>
+        <SectionHeading
+          eyebrow="A LITTLE ABOUT ME / 03"
+          title={
+            <>
+              <span className="text-chrome">Curious by nature.</span>
+              <br />
+              <span className="gradient-text-anim">Engineer by choice.</span>
+            </>
+          }
+        />
+      </Reveal>
 
       <div className="about-grid">
-        <figure className="about-photo">
-          <button
-            type="button"
-            className={`about-flip${showMemoji ? ' is-flipped' : ''}`}
-            onClick={() => setShowMemoji((value) => !value)}
-            aria-pressed={showMemoji}
-            aria-label={showMemoji ? 'Show portrait photo' : 'Show memoji'}
-          >
-            <span className="about-flip-inner">
-              <img
-                className="about-flip-face about-flip-front"
-                src={profilePhoto}
-                alt="Portrait of the iOS developer"
-                loading="lazy"
-              />
-              <span className="about-flip-face about-flip-back">
-                <img src={memoji} alt="" aria-hidden="true" />
+        <Reveal delay={60}>
+          <figure className="about-photo">
+            <div className="about-aura" aria-hidden="true" />
+            <div className="about-ripples" aria-hidden="true">
+              <span className="about-ripple" />
+              <span className="about-ripple" />
+              <span className="about-ripple" />
+            </div>
+            <button
+              type="button"
+              className={`about-flip${showMemoji ? ' is-flipped' : ''}`}
+              onClick={() => setShowMemoji((value) => !value)}
+              aria-pressed={showMemoji}
+              aria-label={showMemoji ? 'Show portrait photo' : 'Show memoji'}
+            >
+              <span className="about-flip-inner">
+                <img
+                  className="about-flip-face about-flip-front"
+                  src={profilePhoto}
+                  alt="Portrait of the iOS developer"
+                  loading="lazy"
+                />
+                <span className="about-flip-face about-flip-back">
+                  <img src={memoji} alt="" aria-hidden="true" />
+                </span>
               </span>
-            </span>
-          </button>
-        </figure>
+            </button>
+          </figure>
+        </Reveal>
 
-        <div className="about-copy">
-          <p className="about-lede">
-            I enjoy understanding how things work beneath the interface — then turning that understanding into
-            software that feels simple to use.
-          </p>
-          <div className="about-details">
-            <p>
-              My main focus is native Apple-platform development. I care about code clarity, scalable architecture,
-              security best practices and the small interaction details that make an app feel at home on its
-              platform.
+        <Reveal delay={120}>
+          <div className="about-copy">
+            <p className="about-lede">
+              I enjoy understanding how things work beneath the interface — then turning that understanding into
+              software that feels simple to use.
             </p>
-            <p>
-              Beyond iOS, I'm exploring backend engineering with Java and Spring Boot, along with Kotlin Multiplatform.
-            </p>
-            <a className="text-link glass-capsule" href={mailto}>
-              Start a conversation <span>↗</span>
-            </a>
+            <div className="about-details">
+              <p>
+                My main focus is native Apple-platform development. I care about code clarity, scalable architecture,
+                security best practices and the small interaction details that make an app feel at home on its
+                platform.
+              </p>
+              <p>
+                Beyond iOS, I'm exploring backend engineering with Java and Spring Boot, along with Kotlin Multiplatform.
+              </p>
+              <a className="text-link glass-capsule" href="#contact">
+                Start a conversation <span>↗</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </div>
 
-      <div className="about-record" ref={recordRef}>
+      <Reveal delay={160}>
+        <div className="about-record" ref={recordRef}>
         <div className="about-path" aria-hidden="true">
           <span />
         </div>
@@ -157,7 +171,8 @@ export default function About() {
             </li>
           ))}
         </ol>
-      </div>
+        </div>
+      </Reveal>
     </section>
   );
 }

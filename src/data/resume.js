@@ -4,8 +4,9 @@ export const resume = {
   contact: [
     { label: 'Email', value: 'hariharan.rs@icloud.com', href: 'mailto:hariharan.rs@icloud.com' },
     { label: 'Phone', value: '+91 9080490700', href: 'tel:+919080490700' },
-    { label: 'Location', value: 'India' },
+    { label: 'Location', value: 'Madurai, Tamil Nadu, India' },
     { label: 'Portfolio', value: 'hariharan-rs-08.github.io', href: 'https://hariharan-rs-08.github.io' },
+    { label: 'LinkedIn', value: 'linkedin.com/in/hari-haran-rs', href: 'https://www.linkedin.com/in/hari-haran-rs/' },
     { label: 'GitHub', value: 'github.com/hariharan-rs-08', href: 'https://github.com/hariharan-rs-08' },
   ],
   summary:
@@ -39,7 +40,7 @@ export const resume = {
   experience: {
     title: 'iOS Developer',
     org: 'Zoho Corporation Pvt. Ltd.',
-    location: 'India',
+    location: 'Madurai, Tamil Nadu, India',
     dates: '2023 - Present',
     highlights: [
       'Built four native apps: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',

@@ -63,7 +63,7 @@ export default function CodeWindow() {
   const count = useTypewriter(totalSteps, getDelay);
 
   return (
-    <div className="window">
+    <div className="window edge-glow">
       <div className="window-bar">
         <div className="traffic">
           <i />

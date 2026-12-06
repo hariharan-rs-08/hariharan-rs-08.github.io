@@ -1,33 +1,436 @@
 .contact-section {
+  position: relative;
+  padding: 95px 0 90px;
+}
+
+.contact-glow {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  width: min(820px, 130vw);
+  height: 480px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 45% 45%,
+    rgba(var(--orange-rgb), 0.11),
+    rgba(var(--purple-rgb), 0.08) 50%,
+    transparent 74%
+  );
+  filter: blur(105px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.contact-header {
+  max-width: 680px;
+  margin: 0 auto;
   text-align: center;
-  padding: 70px 20px 100px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
 }
 
 .contact-section h2 {
-  font-size: clamp(40px, 6vw, 66px);
-  line-height: 1.12;
+  font-size: clamp(38px, 6vw, 62px);
+  line-height: 1.08;
   letter-spacing: -2px;
-  margin: 20px 0 28px;
+  margin: 16px 0 18px;
 }
 
-.contact-details {
+.contact-intro {
+  margin: 0 auto;
+  max-width: 520px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.88fr 1.12fr;
+  gap: 20px;
+  align-items: start;
+  margin-top: 42px;
+}
+
+/* Left info cards */
+.contact-cards {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-info-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+  background: linear-gradient(160deg, rgba(var(--panel2-rgb), 0.85), rgba(var(--panel-rgb), 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.22s ease, border-color 0.25s ease;
+}
+
+.contact-info-link:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.contact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+}
+
+.contact-icon--orange {
+  background: rgba(var(--orange-rgb), 0.12);
+  color: var(--orange);
+}
+
+.contact-icon--green {
+  background: rgba(var(--green-rgb), 0.12);
+  color: var(--green);
+}
+
+.contact-icon--blue {
+  background: rgba(var(--blue-rgb), 0.12);
+  color: var(--blue);
+}
+
+.contact-icon--purple {
+  background: rgba(var(--purple-rgb), 0.12);
+  color: var(--purple);
+}
+
+.contact-icon--linkedin {
+  background: rgba(10, 102, 194, 0.16);
+  color: #5ca9ff;
+}
+
+.contact-card-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-info-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.contact-info-text small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.contact-info-text a,
+.contact-info-text strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.contact-info-text a:hover {
+  color: var(--orange);
+}
+
+.trailing-btn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.trailing-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  transform: translateY(-1px);
+}
+
+.trailing-nav {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  color: var(--muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.contact-info-link:hover .trailing-nav {
+  color: var(--orange);
+  transform: translate(2px, -2px);
+}
+
+.copy-ok {
+  color: var(--green);
+}
+
+/* Right Apple Mail-style compose card */
+.mailbox {
+  position: relative;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mailbox-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mailbox-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--text);
+}
+
+.mailbox-subtitle {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mailbox-send-circle {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffa662, #f16f39);
+  color: #1a1109;
+  cursor: pointer;
+  box-shadow: 0 8px 20px -6px rgba(var(--orange-rgb), 0.7);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.mailbox-send-circle:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.mailbox-send-circle:active {
+  transform: scale(0.93);
+}
+
+.mail-row-wrap {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mail-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 22px;
+  transition: background 0.2s ease;
+}
+
+.mail-row:focus-within {
+  background: rgba(var(--orange-rgb), 0.05);
+}
+
+.mail-row--to {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mail-label {
+  width: 60px;
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mail-recipient {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  background: rgba(var(--orange-rgb), 0.12);
+  color: #ffa66a;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.mail-recipient img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.mail-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
+}
+
+.mail-input::placeholder,
+.mail-textarea::placeholder {
+  color: rgba(155, 157, 167, 0.55);
+}
+
+.mail-error {
+  margin: -4px 0 0;
+  padding: 0 22px 10px 94px;
+  font-size: 11.5px;
+  color: #ff7a7a;
+}
+
+.mail-error--message {
+  padding-left: 22px;
+}
+
+.mail-quick {
+  display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 22px 0 0;
-  color: #9b9da7;
+  gap: 8px;
+  padding: 12px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mail-chip {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.mail-chip:hover {
+  color: var(--text);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.mail-chip.is-active {
+  border-color: rgba(var(--orange-rgb), 0.65);
+  background: rgba(var(--orange-rgb), 0.12);
+  color: #ffa66a;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.mail-textarea {
+  display: block;
+  width: 100%;
+  resize: none;
+  border: 0;
+  background: transparent;
+  padding: 16px 22px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.65;
+  outline: none;
+}
+
+.mailbox-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mailbox-note {
+  margin: 0;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.mailbox-submit {
+  padding: 10px 20px;
+}
+
+.mail-sent {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 22px 18px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  background: rgba(var(--green-rgb), 0.12);
+  color: var(--green);
   font-size: 13px;
 }
 
-.contact-details a {
-  color: inherit;
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 620px) {
   .contact-section {
-    padding: 65px 10px 75px;
+    padding: 65px 0 65px;
+  }
+
+  .mailbox-head,
+  .mail-row,
+  .mail-quick,
+  .mail-textarea,
+  .mailbox-foot {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .mail-error {
+    padding-left: 88px;
+  }
+
+  .mail-error--message {
+    padding-left: 16px;
+  }
+
+  .mailbox-foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mailbox-submit {
+    justify-content: center;
   }
 }

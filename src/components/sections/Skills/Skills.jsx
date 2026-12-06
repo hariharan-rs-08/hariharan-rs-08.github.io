@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Database, Graph, SquaresFour, Stack } from '@phosphor-icons/react';
+import Reveal from '../../common/Reveal/Reveal';
+import Tilt from '../../common/Tilt/Tilt';
 import SectionHeading from '../../common/SectionHeading/SectionHeading';
 import TagList from '../../common/TagList/TagList';
 import { coreStack, engineering, exploring, platforms } from '../../../data/skills';
@@ -119,67 +121,84 @@ function WidgetHead({ index, title, count, children }) {
 export default function Skills() {
   return (
     <section className="section-wrap section-block" id="skills">
-      <SectionHeading
-        eyebrow="TOOLKIT / 02"
-        title={
-          <>
-            Built on a strong <span className="gradient-text">foundation.</span>
-          </>
-        }
-        description="Tools and concepts I use to build maintainable applications and explore new engineering challenges."
-        stacked
-      />
+      <Reveal>
+        <SectionHeading
+          eyebrow="TOOLKIT / 02"
+          title={
+            <>
+              <span className="text-chrome">Built on a strong </span>
+              <span className="gradient-text-anim">foundation.</span>
+            </>
+          }
+          description="Tools and concepts I use to build maintainable applications and explore new engineering challenges."
+          stacked
+        />
+      </Reveal>
 
       <div className="skills-bento">
         {/* Hero tile */}
-        <div className="skill-feature">
-          <img className="skill-symbol" src={appleLogo} alt="Apple logo" />
-          <h3>
-            Apple ecosystem
-            <br />
-            development.
-          </h3>
-          <p>
-            Designing native experiences with platform conventions, thoughtful state management and reusable
-            components.
-          </p>
-          <TagList items={platforms} className="skill-platforms" />
-        </div>
+        <Reveal delay={40} className="bento-span-5">
+          <Tilt max={5} radius="22px" glare spotlight>
+            <div className="skill-feature edge-glow">
+              <img className="skill-symbol" src={appleLogo} alt="Apple logo" />
+              <h3>
+                Apple ecosystem
+                <br />
+                development.
+              </h3>
+              <p>
+                Designing native experiences with platform conventions, thoughtful state management and reusable
+                components.
+              </p>
+              <TagList items={platforms} className="skill-platforms" />
+            </div>
+          </Tilt>
+        </Reveal>
 
         {/* 01 — architecture as a Settings-style list */}
-        <section className="skill-widget widget-engineering" aria-label="Architecture and engineering">
-          <WidgetHead index="01" title="Architecture & engineering" count={engineering.length} />
-          <ul className="settings-list">
-            {engineering.map((item) => (
-              <li className="settings-row" key={item.name}>
-                <span className="row-text">
-                  <b>{item.name}</b>
-                  <small>{item.note}</small>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Reveal delay={90} className="bento-span-7">
+          <Tilt max={4} radius="22px" glare spotlight>
+            <section className="skill-widget widget-engineering edge-glow" aria-label="Architecture and engineering">
+              <WidgetHead index="01" title="Architecture & engineering" count={engineering.length} />
+              <ul className="settings-list">
+                {engineering.map((item) => (
+                  <li className="settings-row" key={item.name}>
+                    <span className="row-text">
+                      <b>{item.name}</b>
+                      <small>{item.note}</small>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </Tilt>
+        </Reveal>
 
         {/* 02 — core stack, expanding to show where each framework is used */}
-        <section className="skill-widget widget-stack" aria-label="iOS development">
-          <WidgetHead index="02" title="iOS development" count={coreStack.length} />
-          <p className="widget-caption">Hover or tap a framework to see where I use it.</p>
-          <StackAccordion items={coreStack} />
-        </section>
+        <Reveal delay={140} className="bento-span-full">
+          <section className="skill-widget widget-stack edge-glow" aria-label="iOS development">
+            <WidgetHead index="02" title="iOS development" count={coreStack.length} />
+            <p className="widget-caption">Hover or tap a framework to see where I use it.</p>
+            <StackAccordion items={coreStack} />
+          </section>
+        </Reveal>
 
         {/* 03 — currently exploring */}
-        <section className="skill-widget widget-exploring" aria-label="Exploring">
-          <WidgetHead index="03" title="Exploring">
-            <span className="widget-live">
-              <i aria-hidden="true" /> In progress
-            </span>
-          </WidgetHead>
-          <p className="widget-caption">
-            Backend and cross-platform work beyond iOS.
-          </p>
-          <TagList items={exploring} className="explore-tags" />
-        </section>
+        <Reveal delay={180} className="bento-span-full">
+          <Tilt max={3} radius="22px" glare spotlight>
+            <section className="skill-widget widget-exploring edge-glow" aria-label="Exploring">
+              <WidgetHead index="03" title="Exploring">
+                <span className="widget-live">
+                  <i aria-hidden="true" /> In progress
+                </span>
+              </WidgetHead>
+              <p className="widget-caption">
+                Backend and cross-platform work beyond iOS.
+              </p>
+              <TagList items={exploring} className="explore-tags" />
+            </section>
+          </Tilt>
+        </Reveal>
       </div>
     </section>
   );
