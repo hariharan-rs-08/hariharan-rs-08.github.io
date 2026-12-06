@@ -84,14 +84,14 @@
 
 .project-card {
   position: relative;
-  background: linear-gradient(180deg, rgba(var(--panel2-rgb), 0.9), rgba(var(--panel-rgb), 0.95));
+  background: var(--surface-card-bg);
   border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
   cursor: pointer;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 50px -18px rgba(0, 0, 0, 0.5);
+    inset 0 1px 0 var(--inset-highlight),
+    var(--card-shadow);
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.3s ease,
@@ -115,10 +115,10 @@
 
 .project-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(var(--orange-rgb), 0.32);
+  border-color: rgba(var(--orange-rgb), 0.35);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 28px 64px -18px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 var(--inset-highlight),
+    0 28px 64px -18px rgba(0, 0, 0, 0.25),
     0 0 40px -16px rgba(var(--orange-rgb), 0.25);
 }
 
@@ -127,7 +127,7 @@
 }
 
 .project-card:focus-visible {
-  outline: 2px solid rgba(255, 155, 97, 0.85);
+  outline: 2px solid rgba(var(--orange-rgb), 0.85);
   outline-offset: 3px;
 }
 
@@ -137,14 +137,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 0 20px;
-  color: #858894;
+  color: var(--muted);
   font: 9px var(--font-mono);
   letter-spacing: 1px;
 }
 
 .project-arrow {
   font-size: 17px;
-  color: #8c8f99;
+  color: var(--muted);
 }
 
 .project-content {
@@ -160,7 +160,7 @@
 .project-content p {
   font-size: 12px;
   line-height: 1.8;
-  color: #9fa1ab;
+  color: var(--text-body);
   min-height: 65px;
   margin: 0;
 }

@@ -27,26 +27,26 @@
   border: 1px solid var(--line);
   border-radius: 22px;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 50px rgba(0, 0, 0, 0.28);
+    inset 0 1px 0 var(--inset-highlight),
+    var(--card-shadow);
   transition: box-shadow 0.45s ease, border-color 0.45s ease;
 }
 
 .skill-feature:hover,
 .skill-widget:hover {
-  border-color: rgba(255, 255, 255, 0.14);
+  border-color: var(--hairline-strong);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 24px 60px rgba(0, 0, 0, 0.42);
+    inset 0 1px 0 var(--inset-highlight),
+    var(--card-shadow);
 }
 
 /* Hero tile */
 .skill-feature {
   padding: 30px;
   background:
-    radial-gradient(circle at 12% 0%, rgba(255, 138, 61, 0.2), transparent 55%),
-    radial-gradient(circle at 100% 100%, rgba(181, 156, 255, 0.16), transparent 55%),
-    linear-gradient(145deg, #25242b, #17191e);
+    radial-gradient(circle at 12% 0%, rgba(var(--orange-rgb), 0.2), transparent 55%),
+    radial-gradient(circle at 100% 100%, rgba(var(--purple-rgb), 0.16), transparent 55%),
+    var(--surface-elevated-bg);
 }
 
 .skill-symbol {
@@ -54,6 +54,10 @@
   height: 44px;
   width: auto;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] .skill-symbol {
+  filter: invert(0.88);
 }
 
 .skill-feature:hover .skill-symbol {
@@ -70,7 +74,7 @@
 .skill-feature p {
   font-size: 12px;
   line-height: 1.9;
-  color: #a7a9b2;
+  color: var(--text-body);
   margin: 0;
 }
 
@@ -81,7 +85,7 @@
 /* Widgets */
 .skill-widget {
   padding: 22px 24px 24px;
-  background: linear-gradient(160deg, #1d2027, #16181d);
+  background: var(--surface-elevated-bg);
 }
 
 .widget-stack,
@@ -94,8 +98,8 @@
 .widget-exploring {
   border-style: dashed;
   background:
-    radial-gradient(circle at 100% 0%, rgba(139, 214, 165, 0.12), transparent 50%),
-    linear-gradient(160deg, #1b1e24, #15171c);
+    radial-gradient(circle at 100% 0%, rgba(var(--green-rgb), 0.12), transparent 50%),
+    var(--surface-elevated-bg);
 }
 
 .widget-head {
@@ -126,8 +130,8 @@
   height: 24px;
   padding: 0 7px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: #b3b5bf;
+  background: var(--subtle-fill);
+  color: var(--text-soft);
   font: 10px var(--font-mono);
 }
 
@@ -175,9 +179,9 @@
   flex: 1 1 0;
   min-width: 108px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--hairline);
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--subtle-fill);
   transition:
     flex-grow 0.5s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.35s ease,
@@ -189,8 +193,8 @@
   min-width: 420px;
   border-color: color-mix(in srgb, var(--tile-a) 38%, transparent);
   background:
-    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--tile-a) 22%, transparent), transparent 60%),
-    rgba(255, 255, 255, 0.03);
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--tile-a) 18%, transparent), transparent 60%),
+    var(--subtle-fill);
 }
 
 .stack-trigger {
@@ -237,7 +241,7 @@
   font-size: 12px;
   font-weight: 600;
   line-height: 1.25;
-  color: #e3e4ea;
+  color: var(--text);
   white-space: nowrap;
 }
 
@@ -276,7 +280,7 @@
   margin: 0 0 16px;
   font-size: 13px;
   line-height: 1.7;
-  color: #c4c6cf;
+  color: var(--text-body);
 }
 
 .stack-projects {
@@ -290,10 +294,10 @@
 
 .stack-projects li {
   padding: 5px 10px;
-  border: 1px solid color-mix(in srgb, var(--tile-a) 40%, rgba(255, 255, 255, 0.12));
+  border: 1px solid color-mix(in srgb, var(--tile-a) 40%, var(--hairline-strong));
   border-radius: 999px;
   background: color-mix(in srgb, var(--tile-a) 12%, transparent);
-  color: #e3e4ea;
+  color: var(--text);
   font-size: 11px;
   white-space: nowrap;
 }
@@ -361,7 +365,7 @@
   align-items: center;
   gap: 12px;
   padding: 11px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .settings-row:nth-last-child(-n + 2) {
@@ -391,7 +395,7 @@
   margin: -6px 0 18px;
   font-size: 12px;
   line-height: 1.7;
-  color: #a7a9b2;
+  color: var(--text-body);
 }
 
 .explore-tags {
@@ -404,9 +408,9 @@
 .explore-tags .tag {
   font-size: 10px;
   padding: 7px 13px;
-  color: #d4d5dc;
+  color: var(--text-soft);
   border-style: dashed;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--subtle-fill);
   cursor: default;
   transition:
     transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
@@ -418,12 +422,12 @@
 
 .explore-tags .tag:hover {
   transform: translateY(-2px);
-  color: #fff;
+  color: var(--text-strong);
   border-style: solid;
   border-color: rgba(var(--orange-rgb), 0.72);
   background: rgba(var(--orange-rgb), 0.16);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 1px 0 var(--inset-highlight),
     0 8px 20px rgba(var(--orange-rgb), 0.22);
 }
 
@@ -522,7 +526,7 @@
   }
 
   .settings-row:nth-last-child(-n + 2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid var(--hairline);
   }
 
   .settings-row:last-child {

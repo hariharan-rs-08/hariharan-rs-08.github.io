@@ -33,8 +33,12 @@ export const resume = {
       value: 'PostgreSQL',
     },
     {
+      label: 'Tools',
+      value: 'Xcode, Git, Swift Package Manager, unit testing',
+    },
+    {
       label: 'Exploring',
-      value: 'Java, Spring Boot, Kotlin Multiplatform, OpenAPI, database design',
+      value: 'Java 17, Spring Boot, OpenAPI',
     },
   ],
   experience: {
@@ -43,11 +47,10 @@ export const resume = {
     location: 'Madurai, Tamil Nadu, India',
     dates: '2023 - Present',
     highlights: [
-      'Built four native apps: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',
-      'Shipped features with Swift, SwiftUI, UIKit, SwiftData, and Core Data on iOS, iPadOS, and macOS.',
+      'Shipped 4 in-house Apple apps since 2023: ZhareHub, Zoho FaciMap, ZorroWare, and Visitor Management.',
+      'Built those apps in Xcode with Swift, SwiftUI, UIKit, SwiftData, and Core Data for iOS, iPadOS, and macOS.',
       'Integrated REST APIs, Zoho sign-in, provisioning profiles, and installation manifests.',
-      'Built the ZhareHub Java service for organizations, teams, invitations, and build sharing, with PostgreSQL and object storage.',
-      'Built SUICore, a shared Swift package of SwiftUI helpers for toasts, menus, Keychain storage, and file utilities.',
+      'Built SUICore as 1 shared Swift package with no third-party dependencies, and covered it with unit tests.',
     ],
   },
   education: [
@@ -55,13 +58,7 @@ export const resume = {
       degree: 'B.Tech Information Technology',
       school: 'Kings Engineering College',
       place: 'Sriperumbudur - Irungattukottai',
-      dates: '2022 - 2023',
-    },
-    {
-      degree: 'B.Tech Information Technology',
-      school: 'K.L.N College of Information Technology',
-      place: 'Pottapalayam - Sivaganga',
-      dates: '2019 - 2022',
+      dates: '2019 - 2023',
     },
   ],
   projects: [
@@ -76,22 +73,12 @@ export const resume = {
       ],
     },
     {
-      title: 'ZhareHub Core',
-      context: 'Java service for the app distribution platform',
-      stack: 'Java, REST, PostgreSQL, object storage',
-      highlights: [
-        'Built REST APIs for organizations, teams, members, invitations, and build sharing.',
-        'Stored app artifacts in object storage for the Apple clients.',
-        'Kept each organization’s data in its own PostgreSQL space.',
-      ],
-    },
-    {
       title: 'SUICore',
       context: 'Shared SwiftUI helper package for iOS and macOS',
       stack: 'Swift, SwiftUI, Swift Package Manager',
       highlights: [
         'Built a queued toast presenter, a dropdown menu, and pagination tabs for reuse across SwiftUI screens.',
-        'Added Keychain storage, logging, file helpers, and network reachability in one module with no third-party dependencies.',
+        'Added Keychain storage, logging, file helpers, and network reachability in 1 module, with unit tests and no third-party dependencies.',
       ],
     },
     {

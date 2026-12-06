@@ -89,7 +89,13 @@ export default function ResumePage() {
             {resume.contact.map((item) => (
               <li key={item.label}>
                 <ContactIcon name={item.label} />
-                {item.href ? <a href={item.href}>{item.value}</a> : <span>{item.value}</span>}
+                {item.href ? (
+                  <a href={item.href} aria-label={`${item.label}: ${item.value}`}>
+                    {item.value}
+                  </a>
+                ) : (
+                  <span>{item.value}</span>
+                )}
               </li>
             ))}
           </ul>
@@ -97,12 +103,12 @@ export default function ResumePage() {
 
         <div className="resume-body">
           <section>
-            <h2>Summary</h2>
+            <h2>Professional Summary</h2>
             <p>{resume.summary}</p>
           </section>
 
           <section>
-            <h2>Experience</h2>
+            <h2>Professional Experience</h2>
             <div className="role-line">
               <h3>
                 {resume.experience.title}, <em>{resume.experience.org}</em>
@@ -111,36 +117,23 @@ export default function ResumePage() {
             </div>
             <ul className="sentences">
               {resume.experience.highlights.map((highlight) => (
-                <li key={highlight}>{highlight} </li>
+                <li key={highlight}>{highlight}</li>
               ))}
             </ul>
-          </section>
-
-          <section>
-            <h2>Education</h2>
-            {resume.education.map((item) => (
-              <div className="role-block" key={item.school}>
-                <div className="role-line">
-                  <h3>{item.degree}</h3>
-                  <span>{item.dates}</span>
-                </div>
-                <p className="school">
-                  {item.school}, {item.place}
-                </p>
-              </div>
-            ))}
           </section>
 
           <section>
             <h2>Skills</h2>
-            <ul className="skills">
-              {resume.skills.map((skill) => (
-                <li key={skill.label}>
-                  <strong>{skill.label}</strong>
-                  <span>{skill.value}</span>
-                </li>
-              ))}
-            </ul>
+            <table className="skills-table">
+              <tbody>
+                {resume.skills.map((skill) => (
+                  <tr key={skill.label}>
+                    <th scope="row">{skill.label}</th>
+                    <td>{skill.value}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </section>
 
           <section>
@@ -150,10 +143,10 @@ export default function ResumePage() {
                 <h3>{project.title}</h3>
                 <ul className="sentences">
                   <li>
-                    {project.context}. {project.stack}.{' '}
+                    {project.context}. {project.stack}.
                   </li>
                   {project.highlights.map((highlight) => (
-                    <li key={highlight}>{highlight} </li>
+                    <li key={highlight}>{highlight}</li>
                   ))}
                 </ul>
               </div>

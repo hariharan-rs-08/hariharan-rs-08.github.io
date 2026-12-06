@@ -49,8 +49,8 @@
   transform: rotateX(72deg);
   transform-origin: 50% 100%;
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
   mask-image: linear-gradient(to top, #000 10%, transparent 85%);
@@ -89,11 +89,11 @@
   gap: 10px;
   padding: 7px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(var(--panel2-rgb), 0.65);
+  border: 1px solid var(--hairline);
+  background: rgba(var(--panel2-rgb), 0.7);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 var(--inset-highlight);
 }
 
 .status-dot-wrap {
@@ -136,19 +136,33 @@
   margin-right: 9px;
 }
 
+.hero-hello {
+  margin: 26px 0 0;
+  color: var(--text-strong);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 1.2;
+}
+
 .hero h1 {
   font-size: clamp(46px, 6vw, 76px);
   line-height: 1.04;
   letter-spacing: -4.6px;
-  margin: 28px 0 22px;
+  margin: 10px 0 22px;
   font-weight: 700;
 }
 
 .hero-lede {
   max-width: 490px;
-  color: #a7a9b2;
+  color: var(--text-body);
   font-size: 15px;
   line-height: 1.85;
+}
+
+.hero-lede strong {
+  color: var(--text-strong);
+  font-weight: 700;
 }
 
 .hero-actions {
@@ -162,7 +176,7 @@
   align-items: center;
   gap: 16px;
   margin-top: 45px;
-  color: #888b95;
+  color: var(--muted);
   font: 11px/1 var(--font-mono);
   letter-spacing: 0.3px;
 }
@@ -176,7 +190,7 @@
 }
 
 .hero-meta b {
-  color: #fff;
+  color: var(--text-strong);
   font: 600 16px/1 var(--font-sans);
   letter-spacing: -0.3px;
 }
@@ -186,7 +200,7 @@
   align-self: center;
   height: 14px;
   width: 1px;
-  background: #41434b;
+  background: var(--line);
 }
 
 /* Code window illustration */
@@ -223,7 +237,15 @@
     0 34px 90px rgba(0, 0, 0, 0.62),
     0 0 50px -20px rgba(var(--orange-rgb), 0.22);
   overflow: hidden;
-  transform: perspective(900px) rotateY(-5deg) rotateX(2deg);
+}
+
+[data-theme='light'] .window {
+  border-color: rgba(17, 17, 20, 0.1);
+  background: #ffffff;
+  color: #262626;
+  box-shadow:
+    0 28px 70px -22px rgba(17, 17, 20, 0.18),
+    0 0 40px -20px rgba(var(--orange-rgb), 0.16);
 }
 
 .window-bar {
@@ -235,6 +257,12 @@
   padding: 0 17px;
   color: #8f929d;
   font: 10px var(--font-mono);
+}
+
+[data-theme='light'] .window-bar {
+  background: #f8f8fb;
+  border-bottom-color: rgba(17, 17, 20, 0.08);
+  color: #646773;
 }
 
 .traffic {
@@ -258,7 +286,7 @@
 }
 
 .window-language {
-  color: #e79a64;
+  color: var(--orange-text);
 }
 
 .code-area {
@@ -277,6 +305,10 @@
   color: #626672;
   width: 34px;
   user-select: none;
+}
+
+[data-theme='light'] .code-line em {
+  color: #a1a4b0;
 }
 
 .purple,
@@ -305,6 +337,27 @@
 
 .green {
   color: #9ed9a7;
+}
+
+[data-theme='light'] .purple {
+  color: #9b2393;
+  font-weight: 500;
+}
+
+[data-theme='light'] .blue {
+  color: #0b4f79;
+}
+
+[data-theme='light'] .yellow {
+  color: #6c36a9;
+}
+
+[data-theme='light'] .orange {
+  color: #1c00cf;
+}
+
+[data-theme='light'] .green {
+  color: #c41a16;
 }
 
 .indent {
@@ -356,10 +409,16 @@
   font: 9px var(--font-mono);
 }
 
+[data-theme='light'] .window-footer {
+  background: #f8f8fb;
+  border-top-color: rgba(17, 17, 20, 0.08);
+  color: #646773;
+}
+
 .float-chip {
   position: absolute;
   z-index: 4;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid var(--hairline-strong);
   border-radius: 12px;
   padding: 11px 15px;
   font: 11px var(--font-mono);
@@ -368,7 +427,7 @@
 .chip-swift {
   top: 8px;
   right: -4px;
-  color: #ff9b61;
+  color: var(--orange-text);
   animation: chip-bob-a 5.5s ease-in-out infinite;
 }
 
@@ -384,7 +443,7 @@
 .chip-platform {
   bottom: 9px;
   left: 0;
-  color: #e4e5eb;
+  color: var(--text-soft);
   animation: chip-bob-b 6.4s ease-in-out infinite;
 }
 
@@ -428,7 +487,7 @@
   bottom: 30px;
   left: 0;
   font: 9px var(--font-mono);
-  color: #777b86;
+  color: var(--muted);
   letter-spacing: 1.4px;
   display: flex;
   align-items: center;

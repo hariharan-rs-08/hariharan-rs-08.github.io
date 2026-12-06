@@ -66,14 +66,16 @@
   padding: 16px 18px;
   border-radius: 22px;
   border: 1px solid var(--line);
-  background: linear-gradient(160deg, rgba(var(--panel2-rgb), 0.85), rgba(var(--panel-rgb), 0.9));
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  background: var(--surface-card-bg);
+  box-shadow:
+    inset 0 1px 0 var(--inset-highlight),
+    var(--card-shadow);
   transition: transform 0.22s ease, border-color 0.25s ease;
 }
 
 .contact-info-link:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 255, 255, 0.16);
+  transform: scale(1.02);
+  border-color: var(--hairline-strong);
 }
 
 .contact-icon {
@@ -106,7 +108,12 @@
 }
 
 .contact-icon--linkedin {
-  background: rgba(10, 102, 194, 0.16);
+  background: rgba(10, 102, 194, 0.14);
+  color: #0a66c2;
+}
+
+[data-theme='dark'] .contact-icon--linkedin {
+  background: rgba(10, 102, 194, 0.18);
   color: #5ca9ff;
 }
 
@@ -160,9 +167,9 @@
 }
 
 .trailing-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--subtle-fill-hover);
   color: var(--text);
-  transform: translateY(-1px);
+  transform: scale(1.06);
 }
 
 .trailing-nav {
@@ -189,7 +196,7 @@
   position: relative;
   overflow: hidden;
   border-radius: 26px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hairline-strong);
 }
 
 .mailbox-head {
@@ -198,7 +205,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 15px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .mailbox-title {
@@ -222,8 +229,8 @@
   height: 38px;
   border: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #ffa662, #f16f39);
-  color: #1a1109;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
   cursor: pointer;
   box-shadow: 0 8px 20px -6px rgba(var(--orange-rgb), 0.7);
   transition: transform 0.2s ease, filter 0.2s ease;
@@ -231,7 +238,7 @@
 
 .mailbox-send-circle:hover {
   filter: brightness(1.08);
-  transform: translateY(-1px);
+  transform: scale(1.06);
 }
 
 .mailbox-send-circle:active {
@@ -239,7 +246,7 @@
 }
 
 .mail-row-wrap {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .mail-row {
@@ -255,7 +262,7 @@
 }
 
 .mail-row--to {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .mail-label {
@@ -272,7 +279,7 @@
   padding: 4px 12px 4px 4px;
   border-radius: 999px;
   background: rgba(var(--orange-rgb), 0.12);
-  color: #ffa66a;
+  color: var(--orange-text);
   font-size: 13px;
   font-weight: 500;
 }
@@ -296,14 +303,15 @@
 
 .mail-input::placeholder,
 .mail-textarea::placeholder {
-  color: rgba(155, 157, 167, 0.55);
+  color: var(--muted);
+  opacity: 0.65;
 }
 
 .mail-error {
   margin: -4px 0 0;
   padding: 0 22px 10px 94px;
   font-size: 11.5px;
-  color: #ff7a7a;
+  color: #e5484d;
 }
 
 .mail-error--message {
@@ -315,13 +323,13 @@
   flex-wrap: wrap;
   gap: 8px;
   padding: 12px 22px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .mail-chip {
   padding: 5px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--hairline-strong);
   background: transparent;
   color: var(--muted);
   font-size: 11.5px;
@@ -332,13 +340,13 @@
 
 .mail-chip:hover {
   color: var(--text);
-  border-color: rgba(255, 255, 255, 0.22);
+  border-color: rgba(var(--orange-rgb), 0.4);
 }
 
 .mail-chip.is-active {
   border-color: rgba(var(--orange-rgb), 0.65);
   background: rgba(var(--orange-rgb), 0.12);
-  color: #ffa66a;
+  color: var(--orange-text);
 }
 
 .sr-only {
@@ -372,7 +380,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--hairline);
 }
 
 .mailbox-note {

@@ -14,6 +14,7 @@ const pathStops = [
     detail: resume.experience.org,
     when: `${resume.experience.dates} · ${resume.experience.location}`,
     phone: profile.phone,
+    current: true,
   },
   ...resume.education.map((item) => ({
     kind: 'Education',
@@ -159,7 +160,10 @@ export default function About() {
               <span className="about-node" aria-hidden="true" />
               <div className="about-stop">
                 <p className="eyebrow">{stop.kind}</p>
-                <h3>{stop.title}</h3>
+                <h3>
+                  {stop.title}
+                  {stop.current ? <span className="about-current">Current</span> : null}
+                </h3>
                 <p>{stop.detail}</p>
                 <p>{stop.when}</p>
                 {stop.phone ? (

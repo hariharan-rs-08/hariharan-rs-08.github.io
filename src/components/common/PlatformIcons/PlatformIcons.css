@@ -9,9 +9,9 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border: 1px solid #343741;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  color: #b3b5bf;
+  color: var(--text-soft);
 }
 
 .platform-icon svg {

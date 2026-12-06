@@ -26,6 +26,12 @@ const icons = {
       <circle cx="16" cy="18" r="2.2" />
     </>
   ),
+  contact: (
+    <>
+      <rect x="3.5" y="5.5" width="17" height="13" rx="2" />
+      <path d="m4.5 7 7.5 5.5L19.5 7" />
+    </>
+  ),
 };
 
 export default function NavIcon({ name }) {

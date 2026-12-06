@@ -66,7 +66,8 @@
 .resume-page .contact {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  align-items: center;
+  gap: 6px 16px;
   margin: 12px 0 0;
   padding: 0;
   list-style: none;
@@ -160,43 +161,36 @@
 }
 
 .sentences {
-  margin: 3px 0 0;
-  padding: 0;
-  list-style: none;
+  margin: 6px 0 0;
+  padding-left: 18px;
+  list-style: disc;
 }
 
 .sentences li {
-  display: inline;
+  display: list-item;
+  margin-top: 3px;
 }
 
-.skills {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
-  row-gap: 12px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.skills li:nth-child(1) { grid-area: 1 / 1; }
-.skills li:nth-child(2) { grid-area: 1 / 2; }
-.skills li:nth-child(3) { grid-area: 2 / 1; }
-.skills li:nth-child(4) { grid-area: 2 / 2; }
-.skills li:nth-child(5) { grid-area: 3 / 1; }
-.skills li:nth-child(6) { grid-area: 3 / 2; }
-
-.skills strong,
-.skills span {
-  display: block;
-}
-
-.skills strong {
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
   font-size: 13.5px;
 }
 
-.skills span {
-  margin-top: 1px;
+.skills-table th,
+.skills-table td {
+  border: 1px solid #d7d7d7;
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+  color: #242424;
+  font-weight: 400;
+}
+
+.skills-table th {
+  width: 32%;
+  font-weight: 700;
+  background: #f4f4f4;
 }
 
 @media (max-width: 600px) {
@@ -218,12 +212,8 @@
     align-items: flex-start;
   }
 
-  .skills {
-    grid-template-columns: 1fr;
-  }
-
-  .skills li {
-    grid-area: auto;
+  .skills-table th {
+    width: 38%;
   }
 }
 
@@ -247,7 +237,8 @@
     box-shadow: none;
   }
 
-  .resume-banner {
+  .resume-banner,
+  .skills-table th {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

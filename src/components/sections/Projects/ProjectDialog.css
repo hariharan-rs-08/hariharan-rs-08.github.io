@@ -1,21 +1,37 @@
 /* App Store-style product page, presented as a dialog */
 .project-dialog {
   --store-bg: #1c1c1e;
+  --store-fg: #ffffff;
+  --store-body: #e5e5ea;
   --store-sep: rgba(84, 84, 88, 0.55);
   --store-secondary: #8e8e93;
   --store-blue: #0a84ff;
+  --store-toolbar-bg: rgba(28, 28, 30, 0.74);
+  --store-tag-border: rgba(255, 255, 255, 0.14);
   --store-pad: 32px;
 
   width: min(720px, calc(100% - 32px));
   padding: 0;
   overflow: hidden;
   background: var(--store-bg);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--store-fg);
+  border: 1px solid var(--hairline-strong);
   border-radius: 22px;
-  box-shadow: 0 30px 100px #000b;
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.55);
   transform-origin: center center;
   will-change: transform, opacity;
+}
+
+[data-theme='light'] .project-dialog {
+  --store-bg: #ffffff;
+  --store-fg: #1c1c1e;
+  --store-body: #2c2c2e;
+  --store-sep: rgba(60, 60, 67, 0.16);
+  --store-secondary: #6c6c70;
+  --store-blue: #007aff;
+  --store-toolbar-bg: rgba(255, 255, 255, 0.8);
+  --store-tag-border: rgba(17, 17, 20, 0.12);
+  box-shadow: 0 30px 90px rgba(17, 17, 20, 0.22);
 }
 
 .project-dialog.is-closing {
@@ -25,6 +41,10 @@
 .project-dialog::backdrop {
   background: #08090bd9;
   backdrop-filter: blur(8px);
+}
+
+[data-theme='light'] .project-dialog::backdrop {
+  background: rgba(17, 17, 20, 0.36);
 }
 
 .project-dialog[open]::backdrop {
@@ -96,7 +116,7 @@
   width: 36px;
   height: 36px;
   padding: 0;
-  color: #d4d5dc;
+  color: var(--store-fg);
   font-size: 22px;
   line-height: 1;
 }
@@ -339,7 +359,7 @@
 }
 
 .store-description {
-  color: #e5e5ea;
+  color: var(--store-body);
 }
 
 .store-note {
@@ -356,8 +376,8 @@
 .store-tags .tag {
   font-size: 11px;
   padding: 7px 13px;
-  border-color: rgba(255, 255, 255, 0.14);
-  color: #e5e5ea;
+  border-color: var(--store-tag-border);
+  color: var(--store-body);
 }
 
 /* Information list */
@@ -422,7 +442,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(28, 28, 30, 0.74);
+    background: var(--store-toolbar-bg);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     backdrop-filter: blur(22px) saturate(180%);
     border-bottom: 1px solid var(--store-sep);

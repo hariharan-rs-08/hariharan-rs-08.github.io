@@ -6,8 +6,8 @@
 
 .tag {
   font: 9px var(--font-mono);
-  color: #b3b5bf;
-  border: 1px solid #343741;
+  color: var(--text-soft);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 6px 12px;
   line-height: 1.2;

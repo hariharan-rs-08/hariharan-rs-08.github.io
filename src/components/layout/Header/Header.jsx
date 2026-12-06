@@ -1,5 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link } from 'react-router';
+import { DownloadSimple, Moon, Sun } from '@phosphor-icons/react';
 import NavIcon from './NavIcon';
+import { useTheme } from '../../../hooks/useTheme';
 import { navLinks } from '../../../data/navigation';
 import { profile } from '../../../data/profile';
 import profilePhoto from '../../../assets/profile.jpg';
@@ -8,12 +11,11 @@ import './Header.css';
 /**
  * Wide screens: a centred floating liquid-glass capsule pill.
  * Compact screens: a floating top pill + iOS-style floating bottom tab bar.
- * Hides while actively scrolling and reappears once scrolling stops.
  */
 export default function Header({ activeSection }) {
   const [thumb, setThumb] = useState({ x: 0, width: 0, visible: false });
   const [animate, setAnimate] = useState(false);
-  const [scrolling, setScrolling] = useState(false);
+  const { isLight, toggleTheme } = useTheme();
   const navRef = useRef(null);
   const progressRef = useRef(null);
 
@@ -42,11 +44,9 @@ export default function Header({ activeSection }) {
     };
   }, [activeSection]);
 
-  // Hide while scrolling and show when scroll stops; also update the pill progress bar.
+  // Update the pill scroll progress bar.
   useEffect(() => {
     let frame = 0;
-    let stopTimer = 0;
-    let lastY = window.scrollY;
 
     const updateProgress = () => {
       frame = 0;
@@ -59,41 +59,20 @@ export default function Header({ activeSection }) {
 
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(updateProgress);
-
-      const y = window.scrollY;
-      const moved = Math.abs(y - lastY) > 1;
-      lastY = y;
-
-      if (y <= 16) {
-        window.clearTimeout(stopTimer);
-        setScrolling(false);
-        return;
-      }
-
-      if (moved) setScrolling(true);
-      window.clearTimeout(stopTimer);
-      stopTimer = window.setTimeout(() => {
-        setScrolling(false);
-      }, 180);
-    };
-
-    const onResize = () => {
-      if (!frame) frame = requestAnimationFrame(updateProgress);
     };
 
     updateProgress();
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onResize);
+    window.addEventListener('resize', onScroll);
     return () => {
       cancelAnimationFrame(frame);
-      window.clearTimeout(stopTimer);
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onResize);
+      window.removeEventListener('resize', onScroll);
     };
   }, []);
 
   return (
-    <header className={`topbar${scrolling ? ' is-scrolling' : ''}`}>
+    <header className="topbar">
       <div className="topbar-dock">
         <div className="topbar-head-pill">
           <div className="profile-cluster">
@@ -107,9 +86,28 @@ export default function Header({ activeSection }) {
             </a>
           </div>
 
-          <a className="contact-pill glass-capsule" href="#contact">
-            Let's talk <span>↗</span>
-          </a>
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={isLight ? 'Switch to dark theme' : 'Switch to light theme'}
+            title={isLight ? 'Dark theme' : 'Light theme'}
+          >
+            <span className="theme-toggle-icons" aria-hidden="true">
+              <Sun className="theme-icon theme-icon--sun" size={16} weight="duotone" />
+              <Moon className="theme-icon theme-icon--moon" size={16} weight="duotone" />
+            </span>
+          </button>
+
+          <Link
+            className="resume-pill glass-capsule"
+            to="/resume?download=1"
+            target="_blank"
+            aria-label="Download resume PDF"
+          >
+            <DownloadSimple size={14} weight="bold" aria-hidden="true" />
+            <span>Resume</span>
+          </Link>
         </div>
 
         <span className="pill-divider pill-divider--left" aria-hidden="true" />
